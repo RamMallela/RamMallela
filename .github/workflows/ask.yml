@@ -1,0 +1,31 @@
+name: Answer questions
+
+# Anyone can open an issue titled "ask: <question>".
+# A BM25 retriever replies with the best-matching passages and closes it.
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  answer:
+    if: startsWith(github.event.issue.title, 'ask:')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Reply with the retriever
+        working-directory: scripts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          # Passed as env vars, never inlined into the shell, so titles can't run commands.
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python answer_issue.py

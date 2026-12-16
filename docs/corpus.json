@@ -1,0 +1,95 @@
+{
+  "_note": "Every answer on the site and from the issue bot comes from these passages. Edit them here and both update.",
+  "passages": [
+    {
+      "id": "about",
+      "section": "About",
+      "title": "Who I am",
+      "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a master's student in Data Science, Analytics and Engineering at Arizona State University, graduating in May 2027. Before that I earned a bachelor's degree in artificial intelligence. I work on retrieval-augmented generation, natural language processing and AI assistants."
+    },
+    {
+      "id": "jarvis",
+      "section": "Projects",
+      "title": "Jarvis, the assistant I'm building",
+      "text": "Jarvis is a personal AI assistant I'm building in the open. It started as a terminal program running a local model, moved onto Open WebUI, and now calls hosted models through APIs so it can take on bigger tasks without running out of memory on an ordinary laptop. I grow it one capability at a time from a working baseline, and keeping my data under my control is a design goal throughout."
+    },
+    {
+      "id": "research",
+      "section": "Research",
+      "title": "Document quality and RAG",
+      "text": "My research looks at how the quality of a document collection affects retrieval-augmented generation: what happens to a system's answers when the documents it retrieves from are noisy, duplicated or incomplete. This is co-authored work written for IEEE BigData 2026."
+    },
+    {
+      "id": "interests",
+      "section": "Research",
+      "title": "Research interests",
+      "text": "I'm interested in natural language processing, retrieval-augmented generation, agentic systems that plan and use tools, and private, on-device AI."
+    },
+    {
+      "id": "mail-everything",
+      "section": "Experience",
+      "title": "Software Engineer, Mail Everything",
+      "text": "From August 2024 to July 2025 I was a software engineer at Mail Everything, a warehouse fulfillment company, working on MEWMS, its ASP.NET MVC warehouse management system. I worked across the stack in C#, SQL and the web front end. I returned in summer 2026 as an AI and software development intern."
+    },
+    {
+      "id": "mail-everything-projects",
+      "section": "Experience",
+      "title": "Projects at Mail Everything",
+      "text": "At Mail Everything I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard and built order cancellation across the full stack, from the database to the user interface."
+    },
+    {
+      "id": "iitm",
+      "section": "Experience",
+      "title": "Machine learning research intern, IIT Madras",
+      "text": "I was a machine learning research intern at IIT Madras, working on applied machine learning research."
+    },
+    {
+      "id": "udyamwell",
+      "section": "Experience",
+      "title": "AI developer intern, UdyamWell",
+      "text": "As an AI developer intern at UdyamWell I built AI features for the company's products."
+    },
+    {
+      "id": "ondc",
+      "section": "Experience",
+      "title": "Marketplace infrastructure on ONDC",
+      "text": "I've worked on marketplace infrastructure built on the ONDC protocol, India's Open Network for Digital Commerce, which lets buyer and seller apps from different companies trade with each other."
+    },
+    {
+      "id": "wildchat",
+      "section": "Research",
+      "title": "Volunteer researcher, WildChat",
+      "text": "I volunteer as a researcher on the WildChat project, which studies large collections of real conversations between people and chatbots."
+    },
+    {
+      "id": "grader",
+      "section": "Experience",
+      "title": "Grader, ASU",
+      "text": "At Arizona State University I grade for a business analytics course, working with the professor to assess student work."
+    },
+    {
+      "id": "skills",
+      "section": "Skills",
+      "title": "Languages and tools",
+      "text": "I write Python, SQL (T-SQL on SQL Server, PostgreSQL and SparkSQL) and C# with ASP.NET MVC. For AI work I use retrieval-augmented generation, NLP libraries such as spaCy, local language models through Ollama, and SQLite. I ship with Git and GitHub Actions."
+    },
+    {
+      "id": "coursework",
+      "section": "Skills",
+      "title": "Graduate coursework",
+      "text": "My coursework at ASU includes CSE 511 Data Processing at Scale (PostgreSQL and SparkSQL), CSE 572 Data Mining with Kaggle competitions, IFT 530 databases with T-SQL on SQL Server, and MAT 242 linear algebra."
+    },
+    {
+      "id": "this-site",
+      "section": "About",
+      "title": "How this page answers you",
+      "text": "This page doesn't use a language model. When you ask a question it splits your words into terms, scores every passage on the page with BM25, the classic ranking function behind many search engines, and shows the best matches with the matching words highlighted. The same retriever answers questions opened as GitHub issues on my profile."
+    },
+    {
+      "id": "contact",
+      "section": "About",
+      "title": "Getting in touch",
+      "text": "I'm looking for full-time software engineering and machine learning roles starting in 2027. The best way to reach me is LinkedIn: linkedin.com/in/srirama-mallela-8b5317240."
+    }
+  ]
+}
