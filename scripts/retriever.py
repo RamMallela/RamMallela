@@ -29,6 +29,8 @@ EXPANSIONS = {
     "study": ["university", "master", "coursework"],
     "education": ["university", "master", "bachelor", "coursework"],
     "degree": ["master", "bachelor"],
+    "internship": ["intern"],
+    "internships": ["intern"],
     "hire": ["looking", "roles"],
     "hiring": ["looking", "roles"],
     "reach": ["contact", "linkedin"],
@@ -94,7 +96,7 @@ class BM25:
         n, df = len(self.docs), self.df.get(term, 0)
         return math.log(1 + (n - df + 0.5) / (df + 0.5))
 
-    def search(self, query, k=3):
+    def search(self, query, k=4):
         terms, expanded = query_terms(query)
         # Expanded terms count a little less than the user's own words.
         weighted = [(t, 1.0) for t in terms] + [(t, 0.8) for t in expanded]
@@ -111,7 +113,18 @@ class BM25:
             if score > 0:
                 results.append({"passage": p, "score": round(score, 2), "hits": hits})
         results.sort(key=lambda r: r["score"], reverse=True)
-        return results[:k], terms, expanded
+        # Drop weak matches (under 30% of the best) so one stray word doesn't pull in an unrelated passage.
+        results = [r for r in results if r["score"] >= 0.3 * results[0]["score"]] if results else []
+        return newest_first(results[:k]), terms, expanded
+
+
+def newest_first(hits):
+    """BM25 picks which passages to show; this decides their order.
+    Undated passages keep their score order and come first, then dated ones
+    (jobs, degrees) newest first. Python's sort is stable, so ties keep score order."""
+    undated = [h for h in hits if "end" not in h["passage"]]
+    dated = sorted((h for h in hits if "end" in h["passage"]), key=lambda h: h["passage"]["end"], reverse=True)
+    return undated + dated
 
 
 def load():

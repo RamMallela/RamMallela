@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Ram Mallela. I ship production web software in C# and SQL, and I am building an AI assistant called Jarvis.">
 <style>
-    .q{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:type 10s steps(19) infinite}
+    .q{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:type 10s steps(22) infinite}
     @keyframes type{0%{transform:scaleX(0)} 18.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
     .cur{animation:blink 1s step-end infinite}
     @keyframes blink{50%{opacity:0}}
-    .cm{animation:cm 10s steps(19) infinite}
-    @keyframes cm{0%{transform:translateX(-201px)} 18.0%{transform:none} 92%{transform:none} 100%{transform:translateX(-201px)}}
+    .cm{animation:cm 10s steps(22) infinite}
+    @keyframes cm{0%{transform:translateX(-233px)} 18.0%{transform:none} 92%{transform:none} 100%{transform:translateX(-233px)}}
     .row{opacity:0;animation:row 10s ease-out infinite}
     .bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:bar 10s cubic-bezier(.2,.7,.2,1) infinite}
     @media (prefers-reduced-motion:reduce){.q,.cur,.cm,.row,.bar{animation:none;opacity:1;transform:none} .q{transform:none}}
@@ -25,32 +25,32 @@
 <text x="58" y="176" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#8A98A8">and I&#8217;m building an AI assistant called Jarvis.</text>
 <rect x="56.5" y="220.5" width="500" height="54" rx="9" fill="#172233" stroke="#263447"/>
 <circle cx="84" cy="245" r="7" fill="none" stroke="#8A98A8" stroke-width="2"/><line x1="89" y1="250" x2="94" y2="255" stroke="#8A98A8" stroke-width="2" stroke-linecap="round"/>
-<clipPath id="qc"><rect class="q" x="106" y="230" height="32" width="203"/></clipPath>
-<text clip-path="url(#qc)" x="106" y="254" font-family="Menlo,Consolas,monospace" font-size="17.6" fill="#E6EBF0">what has Ram built?</text>
-<g class="cm"><rect class="cur" x="310" y="236" width="2" height="24" fill="#F0B455"/></g>
-<text x="640" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">Top passages by BM25 score</text>
+<clipPath id="qc"><rect class="q" x="106" y="230" height="32" width="235"/></clipPath>
+<text clip-path="url(#qc)" x="106" y="254" font-family="Menlo,Consolas,monospace" font-size="17.6" fill="#E6EBF0">where have you worked?</text>
+<g class="cm"><rect class="cur" x="342" y="236" width="2" height="24" fill="#F0B455"/></g>
+<text x="640" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">Best matches by BM25, newest first</text>
 <g class="row r0">
 <text x="640" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">1</text>
-<text x="664" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Who I am</text>
-<text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">About</text>
-<rect x="784" y="113" width="276" height="8" rx="4" fill="#223047"/>
-<rect class="bar b0" x="784" y="113" width="276" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">3.79</text>
+<text x="664" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">AI and Software Development Intern, Mail Everything</text>
+<text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience, May to Aug 2026</text>
+<rect x="930" y="113" width="130" height="8" rx="4" fill="#223047"/>
+<rect class="bar b0" x="930" y="113" width="87" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">2.07</text>
 </g>
 <g class="row r1">
 <text x="640" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">2</text>
 <text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Software Engineer (full-time), Mail Everything</text>
-<text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience</text>
-<rect x="784" y="187" width="276" height="8" rx="4" fill="#223047"/>
-<rect class="bar b1" x="784" y="187" width="117" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">1.60</text>
+<text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience, Aug 2024 to Jul 2025</text>
+<rect x="930" y="187" width="130" height="8" rx="4" fill="#223047"/>
+<rect class="bar b1" x="930" y="187" width="130" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">3.11</text>
 </g>
 <g class="row r2">
 <text x="640" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">3</text>
-<text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Corrosion detection with deep learning</text>
-<text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Projects</text>
-<rect x="784" y="261" width="276" height="8" rx="4" fill="#223047"/>
-<rect class="bar b2" x="784" y="261" width="114" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">1.57</text>
+<text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Software Development Intern, Areteans</text>
+<text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience, Jun to Aug 2023</text>
+<rect x="930" y="261" width="130" height="8" rx="4" fill="#223047"/>
+<rect class="bar b2" x="930" y="261" width="114" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">2.72</text>
 </g>
 </svg>

@@ -31,7 +31,7 @@ def github(method, path, body=None):
 
 
 def build_reply(question):
-    hits, terms, expanded = load().search(question, k=3)
+    hits, terms, expanded = load().search(question, k=4)
     if not hits:
         return (
             f"I couldn't find a passage that mentions **{', '.join(terms) or 'those words'}**.\n\n"
@@ -42,11 +42,13 @@ def build_reply(question):
     lines = [f"Here's what my retriever found for **{shown}**:\n"]
     for i, h in enumerate(hits, 1):
         p = h["passage"]
-        lines.append(f"{i}. **{p['title']}** ({p['section']}, BM25 score {h['score']})")
+        when = f", {p['when']}" if p.get("when") else ""
+        lines.append(f"{i}. **{p['title']}** ({p['section']}{when}, BM25 score {h['score']})")
         lines.append(f"   > {p['text']}\n")
     note = f" Also searched: {', '.join(expanded)}." if expanded else ""
     lines.append(
         "<sub>Answered by a small BM25 retriever running in GitHub Actions, no AI model involved. "
+        "BM25 picks the passages; jobs and degrees are listed newest first. "
         f"Matched terms: {', '.join(terms)}.{note} Try the live version at {SITE}</sub>"
     )
     return "\n".join(lines)

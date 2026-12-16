@@ -1,5 +1,5 @@
 {
-  "_note": "Every answer on the site and from the issue bot comes from these passages. Edit them here and both update.",
+  "_note": "Every answer on the site and from the issue bot comes from these passages. Edit them here and both update. 'end' (YYYY-MM) sorts dated results newest first; 'when' is shown next to them.",
   "passages": [
     {
       "id": "about",
@@ -26,51 +26,51 @@
       "text": "On the Beijing wireless sensor network dataset, I implemented adaptive sampling and event-driven heuristics that cut redundant sensor readings and improve energy efficiency."
     },
     {
-      "id": "work-history",
-      "section": "Experience",
-      "title": "Where I've worked",
-      "text": "I worked full-time as a software engineer at Mail Everything for a year, from August 2024 to July 2025, before starting my master's, and returned there as an AI and software development intern from May to August 2026. Earlier, in summer 2023, I interned at Areteans in software development and at Covalense Global in machine learning."
-    },
-    {
       "id": "mail-everything-intern",
       "section": "Experience",
       "title": "AI and Software Development Intern, Mail Everything",
-      "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard for client and admin users, using C# and a layered ASP.NET MVC architecture with controllers, a repository layer and SQL Server stored procedures. I consolidated its data access into a single repository method with client-side period switching, which cut redundant database queries."
-    },
-    {
-      "id": "mail-everything-cancel",
-      "section": "Experience",
-      "title": "Order cancellation and production fixes, Mail Everything",
-      "text": "During the same internship I built an end-to-end order cancellation feature across the database, repository and controller layers, including four SQL stored procedures and report export, and deployed it to production. I also troubleshot production issues such as Entity Framework null-mapping crashes, data truncation, non-deterministic pricing and pagination timeouts on large datasets."
+      "end": "2026-08",
+      "when": "May to Aug 2026",
+      "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard using C#, ASP.NET MVC and SQL Server stored procedures, and built an end-to-end order cancellation feature, from four SQL stored procedures to the controller, and deployed it to production. I also fixed production issues such as Entity Framework crashes, data truncation and pagination timeouts on large datasets."
     },
     {
       "id": "mail-everything-swe",
       "section": "Experience",
       "title": "Software Engineer (full-time), Mail Everything",
+      "end": "2025-07",
+      "when": "Aug 2024 to Jul 2025",
       "text": "Before starting my master's, I worked full-time for a year as a software engineer at Mail Everything, from August 2024 to July 2025. I built, deployed and maintained client-facing, business-critical web applications in production with C#, .NET Framework and SQL Server, built responsive client-specific front-end components, and optimized SQL queries and Entity Framework data access to improve performance and reliability."
     },
     {
       "id": "areteans",
       "section": "Experience",
       "title": "Software Development Intern, Areteans",
+      "end": "2023-08",
+      "when": "Jun to Aug 2023",
       "text": "From June to August 2023 I was a software development intern at Areteans in Hyderabad, India. I designed and implemented PEGA 8.7 business process workflows for insurance applications and streamlined onboarding workflows by reducing process complexity."
     },
     {
       "id": "covalense",
       "section": "Experience",
       "title": "Machine Learning Intern, Covalense Global",
+      "end": "2023-08",
+      "when": "Jun to Aug 2023",
       "text": "From June to August 2023 I was a machine learning intern at Covalense Global in Hyderabad, India. I developed classification and regression models in Python that reached over 85% accuracy on benchmark datasets, trained neural networks, and automated data collection with Selenium."
     },
     {
       "id": "asu",
       "section": "Education",
       "title": "Arizona State University",
+      "end": "2027-05",
+      "when": "Graduating May 2027",
       "text": "I'm studying for a Master of Science in Data Science, Analytics and Engineering, concentrating in Computing and Decision Analytics, at Arizona State University in Tempe. I graduate in May 2027."
     },
     {
       "id": "mahindra",
       "section": "Education",
       "title": "Mahindra University",
+      "end": "2024-05",
+      "when": "May 2024",
       "text": "I earned a Bachelor of Technology in Artificial Intelligence from Mahindra University in Hyderabad, India, in May 2024."
     },
     {
@@ -89,6 +89,8 @@
       "id": "street-cause",
       "section": "Activities",
       "title": "Coordinator, Street Cause",
+      "end": "2023-04",
+      "when": "Mar 2022 to Apr 2023",
       "text": "From March 2022 to April 2023 I was a coordinator at Street Cause, a student-run social organization, where I managed volunteers and organized outreach programs."
     },
     {
