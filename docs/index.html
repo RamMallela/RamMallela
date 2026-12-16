@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ram Mallela: ask me about my work</title>
-<meta name="description" content="Ram Mallela builds retrieval and language systems. Ask this page a question and a BM25 retriever finds the answer.">
+<meta name="description" content="Ram Mallela is a software engineer and data science student. Ask this page a question and a BM25 retriever finds the answer.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,7 +121,7 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
   <main>
     <section class="hero">
       <h1>Ask me about my work.</h1>
-      <p class="lead">I build retrieval and language systems. This page is a small one: ask it a question and it ranks the passages I've written about myself, the way a search engine would.</p>
+      <p class="lead">I'm a software engineer who ships production web apps, now studying data science. Instead of a résumé page, this is a small search engine: ask it a question and it ranks the passages I've written about myself.</p>
       <form id="ask" role="search">
         <label class="field">
           <span class="sr">Your question</span>
@@ -133,7 +133,7 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
       <ul class="chips" aria-label="Example questions">
         <li><button type="button">What are you building?</button></li>
         <li><button type="button">Where have you worked?</button></li>
-        <li><button type="button">What is your research about?</button></li>
+        <li><button type="button">What projects have you done?</button></li>
         <li><button type="button">Which languages do you use?</button></li>
         <li><button type="button">How does this page work?</button></li>
       </ul>
@@ -149,7 +149,7 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
   </main>
 
   <footer>
-    Plain HTML and a BM25 retriever of about a hundred lines, no language model.
+    Plain HTML and a BM25 retriever of about a hundred lines, no AI model.
     <a href="https://github.com/RamMallela/RamMallela">Read the source</a>, or ask a question by
     <a href="https://github.com/RamMallela/RamMallela/issues/new?title=ask%3A%20">opening an issue</a> and the same retriever replies.
   </footer>
@@ -162,7 +162,7 @@ being do does did have has had i me my mine you your yours he she it its we our
 they them their what which who whom whose when where why how this that these those
 there here can could would should will shall may might must about into over under
 again further then once so than too very just also any some all each other such
-only own same not no nor up down out off tell please know want like get got`.split(/\s+/));
+only own same not no nor up down out off tell please know want like get got use used using`.split(/\s+/));
 
 const EXPANSIONS = {
   work:["experience","engineer","intern"], worked:["experience","engineer","intern"],
@@ -211,7 +211,7 @@ class BM25 {
   idf(t){ const n = this.docs.length, df = this.df[t] || 0; return Math.log(1 + (n - df + .5) / (df + .5)); }
   search(q, k = 3){
     const {terms, expanded} = queryTerms(q);
-    const weighted = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.5])];
+    const weighted = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.8])];
     const out = [];
     this.passages.forEach((p, i) => {
       const doc = this.docs[i]; let score = 0; const hits = [];
@@ -251,7 +251,7 @@ function render(q){
 
   let html = `<p class="status">${hits.length ? `<strong>${hits.length}</strong> of ${n} passages matched` : `No passages matched`} <q>${esc(q)}</q>, ranked in ${ms} ms.</p>`;
   if (!hits.length) {
-    html += `<div class="empty">None of the ${n} passages mention ${terms.length ? terms.map(t => `<code>${esc(t)}</code>`).join(", ") : "those words"}. Try a suggestion above, or ask about my projects, experience, research or skills.</div>`;
+    html += `<div class="empty">None of the ${n} passages mention ${terms.length ? terms.map(t => `<code>${esc(t)}</code>`).join(", ") : "those words"}. Try a suggestion above, or ask about my experience, projects, education or skills.</div>`;
   } else {
     const top = hits[0].score;
     html += `<ol class="hits">` + hits.map(h => `
@@ -266,8 +266,8 @@ function render(q){
         </div>
       </li>`).join("") + `</ol>`;
   }
-  const rows = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.5])]
-    .map(([t,w]) => `<tr><td><code>${esc(t)}</code></td><td>${engine.df[t] || 0} of ${n}</td><td>${engine.idf(t).toFixed(2)}</td><td>${w === 1 ? "your words" : "added (half weight)"}</td></tr>`).join("");
+  const rows = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.8])]
+    .map(([t,w]) => `<tr><td><code>${esc(t)}</code></td><td>${engine.df[t] || 0} of ${n}</td><td>${engine.idf(t).toFixed(2)}</td><td>${w === 1 ? "your words" : "added (0.8 weight)"}</td></tr>`).join("");
   html += `<details class="explain"><summary>How these were ranked</summary><div class="explain-body">
     <p>Your question was cut into terms, common words like “what” and “the” were dropped, and endings were trimmed so “building” matches “build”. Each passage gets a BM25 score: terms that appear in few passages count more (the weight below), repeated terms help with diminishing returns, and long passages are slightly penalised.</p>
     ${rows ? `<div class="table-scroll"><table><thead><tr><th>Term</th><th>Appears in</th><th>Weight</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
@@ -277,7 +277,7 @@ function render(q){
 }
 
 function renderAll(passages){
-  const order = ["About","Projects","Research","Experience","Skills"];
+  const order = ["About","Experience","Projects","Education","Skills","Activities"];
   const groups = {};
   for (const p of passages) (groups[p.section] ||= []).push(p);
   $("#groups").innerHTML = Object.keys(groups).sort((a,b) => order.indexOf(a) - order.indexOf(b)).map(sec => `

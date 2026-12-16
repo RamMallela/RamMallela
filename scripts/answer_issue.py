@@ -35,7 +35,7 @@ def build_reply(question):
     if not hits:
         return (
             f"I couldn't find a passage that mentions **{', '.join(terms) or 'those words'}**.\n\n"
-            "Try asking about my projects, experience, research or skills, "
+            "Try asking about my experience, projects, education or skills, "
             f"or [browse everything on the site]({SITE})."
         )
     shown = question.replace("@", "@​")[:200]  # don't ping anyone mentioned
@@ -46,7 +46,7 @@ def build_reply(question):
         lines.append(f"   > {p['text']}\n")
     note = f" Also searched: {', '.join(expanded)}." if expanded else ""
     lines.append(
-        "<sub>Answered by a small BM25 retriever running in GitHub Actions, no language model involved. "
+        "<sub>Answered by a small BM25 retriever running in GitHub Actions, no AI model involved. "
         f"Matched terms: {', '.join(terms)}.{note} Try the live version at {SITE}</sub>"
     )
     return "\n".join(lines)

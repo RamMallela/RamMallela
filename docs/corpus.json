@@ -5,91 +5,97 @@
       "id": "about",
       "section": "About",
       "title": "Who I am",
-      "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a master's student in Data Science, Analytics and Engineering at Arizona State University, graduating in May 2027. Before that I earned a bachelor's degree in artificial intelligence. I work on retrieval-augmented generation, natural language processing and AI assistants."
+      "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a software engineer and a master's student in Data Science, Analytics and Engineering at Arizona State University. I've built and shipped production web applications in C#, ASP.NET MVC and SQL Server, and I have a bachelor's degree in artificial intelligence."
     },
     {
       "id": "jarvis",
       "section": "Projects",
       "title": "Jarvis, the assistant I'm building",
-      "text": "Jarvis is a personal AI assistant I'm building in the open. It started as a terminal program running a local model, moved onto Open WebUI, and now calls hosted models through APIs so it can take on bigger tasks without running out of memory on an ordinary laptop. I grow it one capability at a time from a working baseline, and keeping my data under my control is a design goal throughout."
+      "text": "Jarvis is a personal AI assistant I'm building in the open. It started as a terminal program running a local model, moved onto Open WebUI, and now calls hosted models through APIs so it can take on bigger tasks without running out of memory on an ordinary laptop. I grow it one capability at a time from a working baseline."
     },
     {
-      "id": "research",
-      "section": "Research",
-      "title": "Document quality and RAG",
-      "text": "My research looks at how the quality of a document collection affects retrieval-augmented generation: what happens to a system's answers when the documents it retrieves from are noisy, duplicated or incomplete. This is co-authored work written for IEEE BigData 2026."
+      "id": "corrosion",
+      "section": "Projects",
+      "title": "Corrosion detection with deep learning",
+      "text": "I built an image-based corrosion detection application using the VGG16 and ResNet deep learning models, with a Java user interface for uploading an image and running the model on it."
     },
     {
-      "id": "interests",
-      "section": "Research",
-      "title": "Research interests",
-      "text": "I'm interested in natural language processing, retrieval-augmented generation, agentic systems that plan and use tools, and private, on-device AI."
+      "id": "wsn",
+      "section": "Projects",
+      "title": "Data reduction in wireless sensor networks",
+      "text": "On the Beijing wireless sensor network dataset, I implemented adaptive sampling and event-driven heuristics that cut redundant sensor readings and improve energy efficiency."
     },
     {
-      "id": "mail-everything",
+      "id": "mail-everything-intern",
+      "section": "Experience",
+      "title": "AI and Software Development Intern, Mail Everything",
+      "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard for client and admin users, using C# and a layered ASP.NET MVC architecture with controllers, a repository layer and SQL Server stored procedures. I consolidated its data access into a single repository method with client-side period switching, which cut redundant database queries."
+    },
+    {
+      "id": "mail-everything-cancel",
+      "section": "Experience",
+      "title": "Order cancellation and production fixes, Mail Everything",
+      "text": "During the same internship I built an end-to-end order cancellation feature across the database, repository and controller layers, including four SQL stored procedures and report export, and deployed it to production. I also troubleshot production issues such as Entity Framework null-mapping crashes, data truncation, non-deterministic pricing and pagination timeouts on large datasets."
+    },
+    {
+      "id": "mail-everything-swe",
       "section": "Experience",
       "title": "Software Engineer, Mail Everything",
-      "text": "From August 2024 to July 2025 I was a software engineer at Mail Everything, a warehouse fulfillment company, working on MEWMS, its ASP.NET MVC warehouse management system. I worked across the stack in C#, SQL and the web front end. I returned in summer 2026 as an AI and software development intern."
+      "text": "From August 2024 to July 2025 I was a software engineer at Mail Everything. I built, deployed and maintained client-facing, business-critical web applications in production with C#, .NET Framework and SQL Server, built responsive client-specific front-end components, and optimized SQL queries and Entity Framework data access to improve performance and reliability."
     },
     {
-      "id": "mail-everything-projects",
+      "id": "areteans",
       "section": "Experience",
-      "title": "Projects at Mail Everything",
-      "text": "At Mail Everything I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard and built order cancellation across the full stack, from the database to the user interface."
+      "title": "Software Development Intern, Areteans",
+      "text": "From June to August 2023 I was a software development intern at Areteans in Hyderabad, India. I designed and implemented PEGA 8.7 business process workflows for insurance applications and streamlined onboarding workflows by reducing process complexity."
     },
     {
-      "id": "iitm",
+      "id": "covalense",
       "section": "Experience",
-      "title": "Machine learning research intern, IIT Madras",
-      "text": "I was a machine learning research intern at IIT Madras, working on applied machine learning research."
+      "title": "Machine Learning Intern, Covalense Global",
+      "text": "From June to August 2023 I was a machine learning intern at Covalense Global in Hyderabad, India. I developed classification and regression models in Python that reached over 85% accuracy on benchmark datasets, trained neural networks, and automated data collection with Selenium."
     },
     {
-      "id": "udyamwell",
-      "section": "Experience",
-      "title": "AI developer intern, UdyamWell",
-      "text": "As an AI developer intern at UdyamWell I built AI features for the company's products."
+      "id": "asu",
+      "section": "Education",
+      "title": "Arizona State University",
+      "text": "I'm studying for a Master of Science in Data Science, Analytics and Engineering, concentrating in Computing and Decision Analytics, at Arizona State University in Tempe. I graduate in May 2027."
     },
     {
-      "id": "ondc",
-      "section": "Experience",
-      "title": "Marketplace infrastructure on ONDC",
-      "text": "I've worked on marketplace infrastructure built on the ONDC protocol, India's Open Network for Digital Commerce, which lets buyer and seller apps from different companies trade with each other."
-    },
-    {
-      "id": "wildchat",
-      "section": "Research",
-      "title": "Volunteer researcher, WildChat",
-      "text": "I volunteer as a researcher on the WildChat project, which studies large collections of real conversations between people and chatbots."
-    },
-    {
-      "id": "grader",
-      "section": "Experience",
-      "title": "Grader, ASU",
-      "text": "At Arizona State University I grade for a business analytics course, working with the professor to assess student work."
+      "id": "mahindra",
+      "section": "Education",
+      "title": "Mahindra University",
+      "text": "I earned a Bachelor of Technology in Artificial Intelligence from Mahindra University in Hyderabad, India, in May 2024."
     },
     {
       "id": "skills",
       "section": "Skills",
       "title": "Languages and tools",
-      "text": "I write Python, SQL (T-SQL on SQL Server, PostgreSQL and SparkSQL) and C# with ASP.NET MVC. For AI work I use retrieval-augmented generation, NLP libraries such as spaCy, local language models through Ollama, and SQLite. I ship with Git and GitHub Actions."
+      "text": "I write C#, Java, Python, SQL, JavaScript, HTML and CSS. I build with ASP.NET MVC, .NET Framework, Entity Framework and REST APIs, and work with SQL Server, SSMS, Git, GitHub, Visual Studio, VS Code, Postman, Azure and PEGA 8.7."
     },
     {
-      "id": "coursework",
+      "id": "ml-skills",
       "section": "Skills",
-      "title": "Graduate coursework",
-      "text": "My coursework at ASU includes CSE 511 Data Processing at Scale (PostgreSQL and SparkSQL), CSE 572 Data Mining with Kaggle competitions, IFT 530 databases with T-SQL on SQL Server, and MAT 242 linear algebra."
+      "title": "Machine learning",
+      "text": "For machine learning I use PyTorch, TensorFlow and scikit-learn. I use Claude and ChatGPT to support development, and I test every piece of AI-generated code before it ships."
+    },
+    {
+      "id": "street-cause",
+      "section": "Activities",
+      "title": "Coordinator, Street Cause",
+      "text": "From March 2022 to April 2023 I was a coordinator at Street Cause, a student-run social organization, where I managed volunteers and organized outreach programs."
     },
     {
       "id": "this-site",
       "section": "About",
       "title": "How this page answers you",
-      "text": "This page doesn't use a language model. When you ask a question it splits your words into terms, scores every passage on the page with BM25, the classic ranking function behind many search engines, and shows the best matches with the matching words highlighted. The same retriever answers questions opened as GitHub issues on my profile."
+      "text": "This page doesn't call an AI model. When you ask a question it splits your words into terms, scores every passage on the page with BM25, the classic ranking function behind many search engines, and shows the best matches with the matching words highlighted. The same retriever answers questions opened as GitHub issues on my profile."
     },
     {
       "id": "contact",
       "section": "About",
       "title": "Getting in touch",
-      "text": "I'm looking for full-time software engineering and machine learning roles starting in 2027. The best way to reach me is LinkedIn: linkedin.com/in/srirama-mallela-8b5317240."
+      "text": "I'm looking for full-time software engineering roles starting in 2027. The best way to reach me is LinkedIn: linkedin.com/in/srirama-mallela-8b5317240."
     }
   ]
 }

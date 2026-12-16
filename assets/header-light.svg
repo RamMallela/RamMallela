@@ -1,56 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Ram Mallela. I build retrieval and language systems, and a personal assistant called Jarvis.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Ram Mallela. I ship production web software in C# and SQL, and I am building an AI assistant called Jarvis.">
 <style>
-    .q{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:type 10s steps(37) infinite}
-    @keyframes type{0%{transform:scaleX(0)} 26.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
+    .q{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:type 10s steps(19) infinite}
+    @keyframes type{0%{transform:scaleX(0)} 18.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
     .cur{animation:blink 1s step-end infinite}
     @keyframes blink{50%{opacity:0}}
-    .cm{animation:cm 10s steps(37) infinite}
-    @keyframes cm{0%{transform:translateX(-392px)} 26.0%{transform:none} 92%{transform:none} 100%{transform:translateX(-392px)}}
+    .cm{animation:cm 10s steps(19) infinite}
+    @keyframes cm{0%{transform:translateX(-201px)} 18.0%{transform:none} 92%{transform:none} 100%{transform:translateX(-201px)}}
     .row{opacity:0;animation:row 10s ease-out infinite}
     .bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:bar 10s cubic-bezier(.2,.7,.2,1) infinite}
     @media (prefers-reduced-motion:reduce){.q,.cur,.cm,.row,.bar{animation:none;opacity:1;transform:none} .q{transform:none}}
     
-    @keyframes row0{0%,30.0%{opacity:0;transform:translateY(6px)} 35.0%{opacity:1;transform:none} 92%{opacity:1} 97%,100%{opacity:0}}
-    @keyframes bar0{0%,32.0%{transform:scaleX(0)} 42.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
+    @keyframes row0{0%,22.0%{opacity:0;transform:translateY(6px)} 27.0%{opacity:1;transform:none} 92%{opacity:1} 97%,100%{opacity:0}}
+    @keyframes bar0{0%,24.0%{transform:scaleX(0)} 34.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
     .r0{animation-name:row0} .b0{animation-name:bar0}
-    @keyframes row1{0%,33.5%{opacity:0;transform:translateY(6px)} 38.5%{opacity:1;transform:none} 92%{opacity:1} 97%,100%{opacity:0}}
-    @keyframes bar1{0%,35.5%{transform:scaleX(0)} 45.5%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
+    @keyframes row1{0%,25.5%{opacity:0;transform:translateY(6px)} 30.5%{opacity:1;transform:none} 92%{opacity:1} 97%,100%{opacity:0}}
+    @keyframes bar1{0%,27.5%{transform:scaleX(0)} 37.5%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
     .r1{animation-name:row1} .b1{animation-name:bar1}
-    @keyframes row2{0%,37.0%{opacity:0;transform:translateY(6px)} 42.0%{opacity:1;transform:none} 92%{opacity:1} 97%,100%{opacity:0}}
-    @keyframes bar2{0%,39.0%{transform:scaleX(0)} 49.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
+    @keyframes row2{0%,29.0%{opacity:0;transform:translateY(6px)} 34.0%{opacity:1;transform:none} 92%{opacity:1} 97%,100%{opacity:0}}
+    @keyframes bar2{0%,31.0%{transform:scaleX(0)} 41.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
     .r2{animation-name:row2} .b2{animation-name:bar2}</style>
 <rect width="1200" height="330" rx="14" fill="#F3F5F8"/>
 <text x="56" y="104" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#14202E">Ram Mallela</text>
-<text x="58" y="146" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#5B6B7D">I build retrieval and language systems,</text>
-<text x="58" y="176" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#5B6B7D">and a personal assistant called Jarvis.</text>
+<text x="58" y="146" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#5B6B7D">I ship production web software in C# and SQL,</text>
+<text x="58" y="176" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#5B6B7D">and I&#8217;m building an AI assistant called Jarvis.</text>
 <rect x="56.5" y="220.5" width="500" height="54" rx="9" fill="#FFFFFF" stroke="#D5DCE4"/>
 <circle cx="84" cy="245" r="7" fill="none" stroke="#5B6B7D" stroke-width="2"/><line x1="89" y1="250" x2="94" y2="255" stroke="#5B6B7D" stroke-width="2" stroke-linecap="round"/>
-<clipPath id="qc"><rect class="q" x="106" y="230" height="32" width="394"/></clipPath>
-<text clip-path="url(#qc)" x="106" y="254" font-family="Menlo,Consolas,monospace" font-size="17.6" fill="#14202E">what is Ram building and researching?</text>
-<g class="cm"><rect class="cur" x="501" y="236" width="2" height="24" fill="#B5781A"/></g>
+<clipPath id="qc"><rect class="q" x="106" y="230" height="32" width="203"/></clipPath>
+<text clip-path="url(#qc)" x="106" y="254" font-family="Menlo,Consolas,monospace" font-size="17.6" fill="#14202E">what has Ram built?</text>
+<g class="cm"><rect class="cur" x="310" y="236" width="2" height="24" fill="#B5781A"/></g>
 <text x="640" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#5B6B7D">Top passages by BM25 score</text>
 <g class="row r0">
 <text x="640" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#5B6B7D">1</text>
-<text x="664" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#14202E">Jarvis, the assistant I&#x27;m building</text>
-<text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5B6B7D">Projects</text>
+<text x="664" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#14202E">Who I am</text>
+<text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5B6B7D">About</text>
 <rect x="784" y="113" width="276" height="8" rx="4" fill="#E4E9EF"/>
 <rect class="bar b0" x="784" y="113" width="276" height="8" rx="4" fill="#B5781A"/>
-<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202E">2.66</text>
+<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202E">3.64</text>
 </g>
 <g class="row r1">
 <text x="640" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#5B6B7D">2</text>
-<text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#14202E">Who I am</text>
-<text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5B6B7D">About</text>
+<text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#14202E">Software Engineer, Mail Everything</text>
+<text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5B6B7D">Experience</text>
 <rect x="784" y="187" width="276" height="8" rx="4" fill="#E4E9EF"/>
-<rect class="bar b1" x="784" y="187" width="224" height="8" rx="4" fill="#B5781A"/>
-<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202E">2.16</text>
+<rect class="bar b1" x="784" y="187" width="124" height="8" rx="4" fill="#B5781A"/>
+<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202E">1.63</text>
 </g>
 <g class="row r2">
 <text x="640" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#5B6B7D">3</text>
-<text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#14202E">Machine learning research intern, IIT Madras</text>
-<text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5B6B7D">Experience</text>
+<text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#14202E">Corrosion detection with deep learning</text>
+<text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#5B6B7D">Projects</text>
 <rect x="784" y="261" width="276" height="8" rx="4" fill="#E4E9EF"/>
-<rect class="bar b2" x="784" y="261" width="222" height="8" rx="4" fill="#B5781A"/>
-<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202E">2.14</text>
+<rect class="bar b2" x="784" y="261" width="113" height="8" rx="4" fill="#B5781A"/>
+<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#14202E">1.49</text>
 </g>
 </svg>

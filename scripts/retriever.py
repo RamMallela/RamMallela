@@ -16,7 +16,7 @@ being do does did have has had i me my mine you your yours he she it its we our
 they them their what which who whom whose when where why how this that these those
 there here can could would should will shall may might must about into over under
 again further then once so than too very just also any some all each other such
-only own same not no nor up down out off tell please know want like get got
+only own same not no nor up down out off tell please know want like get got use used using
 """.split())
 
 # Small, visible query expansion: a question about "jobs" should find "experience".
@@ -96,8 +96,8 @@ class BM25:
 
     def search(self, query, k=3):
         terms, expanded = query_terms(query)
-        # Expanded terms count for half, so they help recall without taking over.
-        weighted = [(t, 1.0) for t in terms] + [(t, 0.5) for t in expanded]
+        # Expanded terms count a little less than the user's own words.
+        weighted = [(t, 1.0) for t in terms] + [(t, 0.8) for t in expanded]
         results = []
         for p, doc in zip(self.passages, self.docs):
             score, hits = 0.0, []
