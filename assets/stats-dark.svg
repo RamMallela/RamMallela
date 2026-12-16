@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-label="GitHub activity for RamMallela">
 <style>.seg{transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.seg{animation:none}}</style>
 <rect x="0.5" y="0.5" width="839" height="189" rx="10" fill="#172233" stroke="#263447"/>
-<text x="32" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">—</text>
+<text x="32" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">8</text>
 <text x="32" y="86" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">contributions this year</text>
 <text x="232" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">1</text>
 <text x="232" y="86" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">public repositories</text>
