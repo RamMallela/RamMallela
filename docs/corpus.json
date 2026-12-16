@@ -26,6 +26,12 @@
       "text": "On the Beijing wireless sensor network dataset, I implemented adaptive sampling and event-driven heuristics that cut redundant sensor readings and improve energy efficiency."
     },
     {
+      "id": "work-history",
+      "section": "Experience",
+      "title": "Where I've worked",
+      "text": "I worked full-time as a software engineer at Mail Everything for a year, from August 2024 to July 2025, before starting my master's, and returned there as an AI and software development intern from May to August 2026. Earlier, in summer 2023, I interned at Areteans in software development and at Covalense Global in machine learning."
+    },
+    {
       "id": "mail-everything-intern",
       "section": "Experience",
       "title": "AI and Software Development Intern, Mail Everything",
@@ -40,8 +46,8 @@
     {
       "id": "mail-everything-swe",
       "section": "Experience",
-      "title": "Software Engineer, Mail Everything",
-      "text": "From August 2024 to July 2025 I was a software engineer at Mail Everything. I built, deployed and maintained client-facing, business-critical web applications in production with C#, .NET Framework and SQL Server, built responsive client-specific front-end components, and optimized SQL queries and Entity Framework data access to improve performance and reliability."
+      "title": "Software Engineer (full-time), Mail Everything",
+      "text": "Before starting my master's, I worked full-time for a year as a software engineer at Mail Everything, from August 2024 to July 2025. I built, deployed and maintained client-facing, business-critical web applications in production with C#, .NET Framework and SQL Server, built responsive client-specific front-end components, and optimized SQL queries and Entity Framework data access to improve performance and reliability."
     },
     {
       "id": "areteans",

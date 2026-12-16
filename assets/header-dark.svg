@@ -35,22 +35,22 @@
 <text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">About</text>
 <rect x="784" y="113" width="276" height="8" rx="4" fill="#223047"/>
 <rect class="bar b0" x="784" y="113" width="276" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">3.64</text>
+<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">3.79</text>
 </g>
 <g class="row r1">
 <text x="640" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">2</text>
-<text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Software Engineer, Mail Everything</text>
+<text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Software Engineer (full-time), Mail Everything</text>
 <text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience</text>
 <rect x="784" y="187" width="276" height="8" rx="4" fill="#223047"/>
-<rect class="bar b1" x="784" y="187" width="124" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">1.63</text>
+<rect class="bar b1" x="784" y="187" width="117" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">1.60</text>
 </g>
 <g class="row r2">
 <text x="640" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">3</text>
 <text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Corrosion detection with deep learning</text>
 <text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Projects</text>
 <rect x="784" y="261" width="276" height="8" rx="4" fill="#223047"/>
-<rect class="bar b2" x="784" y="261" width="113" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">1.49</text>
+<rect class="bar b2" x="784" y="261" width="114" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">1.57</text>
 </g>
 </svg>
