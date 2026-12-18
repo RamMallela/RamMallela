@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Ram Mallela. I ship production web software in C# and SQL, and I am building an AI assistant called Jarvis.">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-label="Ram Mallela. I build web software in C# and SQL, train AI models for real-world logistics problems, and I&#8217;m building an AI assistant called Jarvis.">
 <style>
-    .q{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:type 10s steps(22) infinite}
+    .q{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:type 10s steps(32) infinite}
     @keyframes type{0%{transform:scaleX(0)} 18.0%{transform:scaleX(1)} 92%{transform:scaleX(1)} 100%{transform:scaleX(0)}}
     .cur{animation:blink 1s step-end infinite}
     @keyframes blink{50%{opacity:0}}
-    .cm{animation:cm 10s steps(22) infinite}
-    @keyframes cm{0%{transform:translateX(-233px)} 18.0%{transform:none} 92%{transform:none} 100%{transform:translateX(-233px)}}
+    .cm{animation:cm 10s steps(32) infinite}
+    @keyframes cm{0%{transform:translateX(-339px)} 18.0%{transform:none} 92%{transform:none} 100%{transform:translateX(-339px)}}
     .row{opacity:0;animation:row 10s ease-out infinite}
     .bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:bar 10s cubic-bezier(.2,.7,.2,1) infinite}
     @media (prefers-reduced-motion:reduce){.q,.cur,.cm,.row,.bar{animation:none;opacity:1;transform:none} .q{transform:none}}
@@ -21,36 +21,37 @@
     .r2{animation-name:row2} .b2{animation-name:bar2}</style>
 <rect width="1200" height="330" rx="14" fill="#0F1722"/>
 <text x="56" y="104" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="62" font-weight="700" letter-spacing="-1.5" fill="#E6EBF0">Ram Mallela</text>
-<text x="58" y="146" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#8A98A8">I ship production web software in C# and SQL,</text>
-<text x="58" y="176" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#8A98A8">and I&#8217;m building an AI assistant called Jarvis.</text>
-<rect x="56.5" y="220.5" width="500" height="54" rx="9" fill="#172233" stroke="#263447"/>
-<circle cx="84" cy="245" r="7" fill="none" stroke="#8A98A8" stroke-width="2"/><line x1="89" y1="250" x2="94" y2="255" stroke="#8A98A8" stroke-width="2" stroke-linecap="round"/>
-<clipPath id="qc"><rect class="q" x="106" y="230" height="32" width="235"/></clipPath>
-<text clip-path="url(#qc)" x="106" y="254" font-family="Menlo,Consolas,monospace" font-size="17.6" fill="#E6EBF0">where have you worked?</text>
-<g class="cm"><rect class="cur" x="342" y="236" width="2" height="24" fill="#F0B455"/></g>
-<text x="640" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">Best matches by BM25, newest first</text>
+<text x="58" y="144" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#8A98A8">I build web software in C# and SQL,</text>
+<text x="58" y="172" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#8A98A8">train AI models for real-world logistics problems,</text>
+<text x="58" y="200" font-family="Georgia,'Times New Roman',serif" font-size="22" fill="#8A98A8">and I&#8217;m building an AI assistant called Jarvis.</text>
+<rect x="56.5" y="232.5" width="500" height="54" rx="9" fill="#172233" stroke="#263447"/>
+<circle cx="84" cy="257" r="7" fill="none" stroke="#8A98A8" stroke-width="2"/><line x1="89" y1="262" x2="94" y2="267" stroke="#8A98A8" stroke-width="2" stroke-linecap="round"/>
+<clipPath id="qc"><rect class="q" x="106" y="242" height="32" width="341"/></clipPath>
+<text clip-path="url(#qc)" x="106" y="266" font-family="Menlo,Consolas,monospace" font-size="17.6" fill="#E6EBF0">what AI models have you trained?</text>
+<g class="cm"><rect class="cur" x="448" y="248" width="2" height="24" fill="#F0B455"/></g>
+<text x="640" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">Best matches by BM25, from my own passages</text>
 <g class="row r0">
 <text x="640" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">1</text>
-<text x="664" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">AI and Software Development Intern, Mail Everything</text>
-<text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience, May to Aug 2026</text>
+<text x="664" y="100" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Machine learning</text>
+<text x="664" y="122" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Skills</text>
 <rect x="930" y="113" width="130" height="8" rx="4" fill="#223047"/>
-<rect class="bar b0" x="930" y="113" width="87" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">2.07</text>
+<rect class="bar b0" x="930" y="113" width="130" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="122" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">5.41</text>
 </g>
 <g class="row r1">
 <text x="640" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">2</text>
-<text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Software Engineer (full-time), Mail Everything</text>
-<text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience, Aug 2024 to Jul 2025</text>
+<text x="664" y="174" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Box Fit: an AI model that prices damage risk</text>
+<text x="664" y="196" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Projects</text>
 <rect x="930" y="187" width="130" height="8" rx="4" fill="#223047"/>
-<rect class="bar b1" x="930" y="187" width="130" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">3.11</text>
+<rect class="bar b1" x="930" y="187" width="126" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="196" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">5.24</text>
 </g>
 <g class="row r2">
 <text x="640" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#8A98A8">3</text>
-<text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Software Development Intern, Areteans</text>
-<text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Experience, Jun to Aug 2023</text>
+<text x="664" y="248" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18" font-weight="600" fill="#E6EBF0">Box Fit: robot packing with reinforcement learning</text>
+<text x="664" y="270" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" fill="#8A98A8">Projects</text>
 <rect x="930" y="261" width="130" height="8" rx="4" fill="#223047"/>
-<rect class="bar b2" x="930" y="261" width="114" height="8" rx="4" fill="#F0B455"/>
-<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">2.72</text>
+<rect class="bar b2" x="930" y="261" width="116" height="8" rx="4" fill="#F0B455"/>
+<text x="1106" y="270" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="600" fill="#E6EBF0">4.83</text>
 </g>
 </svg>

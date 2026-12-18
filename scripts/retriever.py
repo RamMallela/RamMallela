@@ -42,6 +42,13 @@ EXPANSIONS = {
     "rag": ["retrieval", "augmented", "generation"],
     "llm": ["language", "model"],
     "llms": ["language", "model"],
+    "ai": ["machine", "learning", "neural", "model"],
+    "ml": ["machine", "learning", "neural", "model"],
+    "rl": ["reinforcement", "learning", "ppo"],
+    "deep": ["neural", "learning"],
+    "optimize": ["optimization", "search"],
+    "robotics": ["robot"],
+    "logistics": ["warehouse", "shipping", "trailer"],
 }
 
 

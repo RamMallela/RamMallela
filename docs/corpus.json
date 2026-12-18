@@ -5,13 +5,55 @@
       "id": "about",
       "section": "About",
       "title": "Who I am",
-      "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a software engineer and a master's student in Data Science, Analytics and Engineering at Arizona State University. I've built and shipped production web applications in C#, ASP.NET MVC and SQL Server, and I have a bachelor's degree in artificial intelligence."
+      "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a software engineer and a master's student in Data Science, Analytics and Engineering at Arizona State University, with a bachelor's degree in artificial intelligence. At Mail Everything I built features for a warehouse management web application in C#, ASP.NET MVC and SQL Server. In my own projects I build machine learning, reinforcement learning and optimization systems, mostly in Python, PyTorch and JavaScript."
     },
     {
       "id": "jarvis",
       "section": "Projects",
       "title": "Jarvis, the assistant I'm building",
       "text": "Jarvis is a personal AI assistant I'm building in the open. It started as a terminal program running a local model, moved onto Open WebUI, and now calls hosted models through APIs so it can take on bigger tasks without running out of memory on an ordinary laptop. I grow it one capability at a time from a working baseline."
+    },
+    {
+      "id": "box-fit",
+      "section": "Projects",
+      "title": "Box Fit, warehouse packing in the browser",
+      "text": "Box Fit is a project I'm building in stages: warehouse packing in the browser, with JavaScript, three.js and PyTorch. It finds the smallest safe carton for an order, chooses which carton sizes to stock, packs a conveyor with a robot trained by reinforcement learning, and loads a trailer within axle weight limits. Two of its parts are AI models I trained. Try it at rammallela.github.io/box-fit."
+    },
+    {
+      "id": "box-fit-packing",
+      "section": "Projects",
+      "title": "Box Fit: 3D packing, protective packaging and a drop test",
+      "text": "Box Fit packs an order in 3D with an extreme-point heuristic and simulated annealing, under fragile, this-side-up and crush rules; its carton is provably the smallest possible in 81% of generated orders. Each item is cushioned for its fragility, following UPS and FedEx guidance, and a cannon-es physics simulation drops the carton to check what breaks."
+    },
+    {
+      "id": "box-fit-risk-model",
+      "section": "Projects",
+      "title": "Box Fit: an AI model that prices damage risk",
+      "text": "In my Box Fit project I built an AI model: a neural network trained in PyTorch on about 20,000 simulated drop tests. It predicts how much shock each packed item will take, so the page can price the damage risk of four packaging options in milliseconds. Its probabilities are better calibrated than linear regression and gradient boosting, and choosing packaging with it costs 6.7% less per order than always using full protection."
+    },
+    {
+      "id": "box-fit-robot",
+      "section": "Projects",
+      "title": "Box Fit: robot packing with reinforcement learning",
+      "text": "Box Fit's Robot packing is an AI project in reinforcement learning: a robot packs items arriving one at a time from a conveyor. I trained its policy with PPO in PyTorch on 19,000 simulated conveyors, with a neural network scoring every legal placement. On 500 unseen conveyors it fills cartons to 58.8%, against 56.1% for the best heuristic, and you can play against it."
+    },
+    {
+      "id": "box-fit-trailer",
+      "section": "Projects",
+      "title": "Box Fit: trailer loading within axle weight limits",
+      "text": "Box Fit's Trailer loading plans pallets in a 53 ft trailer for a multi-stop route: last stop loaded first, safe stacking, balanced sides, and steer, drive and trailer axle weights within the 34,000 lb tandem and 80,000 lb gross limits on every leg of the route, because axle loads change as each stop is unloaded."
+    },
+    {
+      "id": "box-fit-lab",
+      "section": "Projects",
+      "title": "Box Fit: choosing which carton sizes to stock",
+      "text": "Box Fit's Carton lab packs 10,000 orders against 30 candidate carton sizes and solves a p-median optimization problem to choose which sizes to stock: eight well-chosen sizes cost the same as fourteen standard ones, and twelve save 4.2%. It can favour cartons within the EU's 50% empty-space limit, and accepts your own orders as CSV."
+    },
+    {
+      "id": "how-i-build",
+      "section": "Projects",
+      "title": "How I build these projects",
+      "text": "I start from a real problem and its real rules, such as carrier packing guidance, federal axle limits or the EU packaging regulation, and research papers on the same problem, and I cite them. Where no public data exists, I generate it with a simulation, train models on it in PyTorch, and export them so they run free in the browser. I check every claim with tests: in Box Fit, the Python and JavaScript versions of each model and environment are tested to give the same answers. I use Claude and ChatGPT as coding assistants, and I review and test what they write."
     },
     {
       "id": "corrosion",
@@ -31,7 +73,7 @@
       "title": "AI and Software Development Intern, Mail Everything",
       "end": "2026-08",
       "when": "May to Aug 2026",
-      "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard using C#, ASP.NET MVC and SQL Server stored procedures, and built an end-to-end order cancellation feature, from four SQL stored procedures to the controller, and deployed it to production. I also fixed production issues such as Entity Framework crashes, data truncation and pagination timeouts on large datasets."
+      "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard using C#, ASP.NET MVC and SQL Server stored procedures, and built order cancellation end to end, from four SQL stored procedures to the controller. I also fixed issues such as Entity Framework crashes, data truncation and pagination timeouts on large datasets."
     },
     {
       "id": "mail-everything-swe",
@@ -39,7 +81,7 @@
       "title": "Software Engineer (full-time), Mail Everything",
       "end": "2025-07",
       "when": "Aug 2024 to Jul 2025",
-      "text": "Before starting my master's, I worked full-time for a year as a software engineer at Mail Everything, from August 2024 to July 2025. I built, deployed and maintained client-facing, business-critical web applications in production with C#, .NET Framework and SQL Server, built responsive client-specific front-end components, and optimized SQL queries and Entity Framework data access to improve performance and reliability."
+      "text": "Before starting my master's, I worked full-time for a year as a software engineer at Mail Everything, from August 2024 to July 2025. I built and maintained client-facing web applications in C#, .NET Framework and SQL Server, built front-end components for client-specific needs, and sped up SQL queries and Entity Framework data access."
     },
     {
       "id": "areteans",
@@ -83,7 +125,7 @@
       "id": "ml-skills",
       "section": "Skills",
       "title": "Machine learning",
-      "text": "For machine learning I use PyTorch, TensorFlow and scikit-learn. I use Claude and ChatGPT to support development, and I test every piece of AI-generated code before it ships."
+      "text": "For machine learning I use PyTorch, scikit-learn and TensorFlow: neural networks, probabilistic regression, gradient boosting, and deep reinforcement learning with PPO. For optimization I've used simulated annealing, p-median facility location and exhaustive search over constraints."
     },
     {
       "id": "street-cause",

@@ -122,7 +122,7 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
   <main>
     <section class="hero">
       <h1>Ask me about my work.</h1>
-      <p class="lead">I'm a software engineer who ships production web apps, now studying data science. Instead of a résumé page, this is a small search engine: ask it a question and it ranks the passages I've written about myself.</p>
+      <p class="lead">I'm a software engineer and a data science master's student. Instead of a résumé page, this is a small search engine: ask it a question and it ranks the passages I've written about myself.</p>
       <form id="ask" role="search">
         <label class="field">
           <span class="sr">Your question</span>
@@ -135,6 +135,7 @@ footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);paddin
         <li><button type="button">What are you building?</button></li>
         <li><button type="button">Where have you worked?</button></li>
         <li><button type="button">What projects have you done?</button></li>
+        <li><button type="button">What AI projects have you built?</button></li>
         <li><button type="button">Which languages do you use?</button></li>
         <li><button type="button">How does this page work?</button></li>
       </ul>
@@ -173,7 +174,11 @@ const EXPANSIONS = {
   hire:["looking","roles"], hiring:["looking","roles"], reach:["contact","linkedin"],
   email:["contact","linkedin"], tech:["languages","tools"], stack:["languages","tools"],
   project:["building","built"], projects:["building","built"],
-  rag:["retrieval","augmented","generation"], llm:["language","model"], llms:["language","model"]
+  rag:["retrieval","augmented","generation"], llm:["language","model"], llms:["language","model"],
+  ai:["machine","learning","neural","model"], ml:["machine","learning","neural","model"],
+  rl:["reinforcement","learning","ppo"], deep:["neural","learning"],
+  optimize:["optimization","search"],
+  robotics:["robot"], logistics:["warehouse","shipping","trailer"]
 };
 
 function stem(t){
