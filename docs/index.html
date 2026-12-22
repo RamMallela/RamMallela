@@ -1,338 +1,503 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ram Mallela: ask me about my work</title>
-<meta name="description" content="Ram Mallela is a software engineer and data science student. Ask this page a question and a BM25 retriever finds the answer.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ram Mallela, software engineer</title>
+<meta name="description" content="Ram Mallela is a software engineer and data science master's student at Arizona State University. He builds web applications in C#, .NET and SQL, and machine learning and optimization systems in Python and PyTorch.">
+<meta property="og:title" content="Ram Mallela, software engineer">
+<meta property="og:description" content="Web applications in C#, .NET and SQL. Machine learning, reinforcement learning and optimization in Python and PyTorch.">
+<meta property="og:image" content="https://raw.githubusercontent.com/RamMallela/box-fit/main/assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#F3F5F8; --surface:#FFFFFF; --rule:#D5DCE4; --track:#E4E9EF;
-  --ink:#14202E; --muted:#56667A; --accent:#B5781A; --button:#F0B455; --button-ink:#14202E;
-  --mark:#FBE3A6; --focus:#2F6FB0;
-  --sans:"Schibsted Grotesk",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-  --serif:"Newsreader",Georgia,"Times New Roman",serif;
-  color-scheme:light;
-  box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --paper:#F6F6F3; --paper-2:#EEEEEA; --ink:#15181B; --ink-2:#3A4148; --muted:#67707A; --rule:#DCDDD7;
+  --amber:#E9A23B; --amber-ink:#8F5408; --stage:#0E1013; --stage-ink:#EEF0F2; --stage-muted:#8E959E;
+  --sans:"Archivo",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --wrap:1120px;
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#0F1722; --surface:#172233; --rule:#263447; --track:#223047;
-    --ink:#E6EBF0; --muted:#93A1B1; --accent:#F0B455; --button:#F0B455; --button-ink:#14202E;
-    --mark:#5A4520; --focus:#7FB2E5;
-    color-scheme:dark;
-  }
-}
-*,*::before,*::after{box-sizing:inherit}
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
-.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--paper)}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit;text-decoration-color:rgba(143,84,8,.45);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--amber-ink)}
+:focus-visible{outline:2px solid var(--amber-ink);outline-offset:3px;border-radius:4px}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+h1,h2,h3{font-variation-settings:"wdth" 112;letter-spacing:-.015em;line-height:1.12;margin:0}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:680}
+h3{font-size:20px;font-weight:640;font-variation-settings:"wdth" 104;letter-spacing:-.005em}
+p{margin:0 0 14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0 0}
-.top nav{display:flex;gap:20px;font-size:15px}
-.top .me{font-weight:600}
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:rgba(246,246,243,.88);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--rule)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.me{font-weight:700;font-variation-settings:"wdth" 112;text-decoration:none;font-size:17px}
+.top nav{display:flex;gap:22px;font-size:15px;color:var(--ink-2)}
+.top nav a{text-decoration:none}
+.top nav a:hover{color:var(--ink)}
 
-.hero{padding:72px 0 8px}
-h1{font-size:clamp(44px,8vw,76px);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 20px}
-.lead{font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--muted);margin:0 0 36px;max-width:34em}
-
-form{display:flex;gap:10px}
-.field{flex:1;position:relative}
-.field svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
-input[type=search]{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:15px 16px 15px 46px;appearance:none}
-input[type=search]::placeholder{color:var(--muted)}
-input[type=search]:focus-visible{outline:3px solid var(--focus);outline-offset:0;border-color:transparent}
-button{font:inherit;cursor:pointer}
-.go{font-weight:600;background:var(--button);color:var(--button-ink);border:0;border-radius:10px;padding:0 22px}
-.go:active{translate:0 1px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
-.chips button{font-size:15px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
-.chips button:hover{border-color:var(--muted)}
-
-.results{padding:40px 0 8px;min-height:220px}
-.status{color:var(--muted);font-size:15px;margin:0 0 20px}
+/* Hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.4fr);gap:48px;align-items:center;padding:56px 0 72px}
+.hero h1{font-size:clamp(46px,6.4vw,84px);font-weight:760;font-variation-settings:"wdth" 116;letter-spacing:-.03em;line-height:.98;margin-bottom:22px}
+.pitch{font-size:21px;line-height:1.5;color:var(--ink-2);max-width:30em;margin-bottom:12px}
+.status{font-size:15.5px;color:var(--muted);margin-bottom:28px}
 .status strong{color:var(--ink);font-weight:600}
-ol.hits{list-style:none;margin:0;padding:0;counter-reset:hit}
-.hit{counter-increment:hit;display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:22px 0;border-top:1px solid var(--rule)}
-.hit::before{content:counter(hit);font-weight:600;color:var(--muted);font-size:15px;padding-top:2px}
-.hit h3{margin:0;font-size:19px;line-height:1.3;font-weight:600}
-.meta{display:flex;align-items:center;gap:14px;margin:6px 0 12px;font-size:14px;color:var(--muted)}
-.bar{flex:0 1 220px;height:7px;border-radius:4px;background:var(--track);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
-.score{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
-.hit p{font-family:var(--serif);font-size:19px;line-height:1.55;margin:0}
-mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
-.context{display:inline-block;margin-top:10px;font-size:15px}
-@keyframes grow{from{transform:scaleX(0)}}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid var(--ink);transition:background .15s,color .15s}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:#2A3037}
+.btn.quiet{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn.quiet:hover{border-color:var(--ink)}
 
-.empty{border-top:1px solid var(--rule);padding:22px 0;font-family:var(--serif);font-size:19px}
+/* The live robot */
+.stage{position:relative;aspect-ratio:16/11;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 60% 20%,#1b2026 0%,var(--stage) 70%);box-shadow:0 30px 60px -30px rgba(10,12,14,.55),0 0 0 1px rgba(0,0,0,.08)}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.stage .tip{position:absolute;pointer-events:none;background:rgba(10,12,14,.92);color:var(--stage-ink);font-size:13px;padding:6px 10px;border-radius:8px;white-space:nowrap;transform:translate(14px,-120%);opacity:0;z-index:4}
+.stage .hint{display:none}
+.stage .notice{position:absolute;inset:0;display:none;align-items:center;justify-content:center;color:var(--stage-muted);padding:24px;text-align:center}
+.stage .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s}
+.stage.live .poster{opacity:0;pointer-events:none}
+.stage-bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:18px 20px;background:linear-gradient(transparent,rgba(8,9,11,.82) 45%);color:var(--stage-ink);font-size:14px;z-index:5}
+.stage-bar p{margin:0;max-width:26em;line-height:1.45}
+.stage-bar .k{color:var(--stage-muted)}
+.stage-bar a{color:var(--stage-ink);text-decoration-color:rgba(233,162,59,.7)}
+.fill{text-align:right;white-space:nowrap}
+.fill b{display:block;font-size:30px;font-weight:700;font-variation-settings:"wdth" 112;line-height:1;font-variant-numeric:tabular-nums;color:var(--amber)}
+.fill span{color:var(--stage-muted);font-size:12.5px}
 
-details.explain{margin:8px 0 0;border-top:1px solid var(--rule);padding-top:14px}
-details.explain summary{cursor:pointer;font-weight:600;font-size:15px}
-.explain-body{font-size:15px;color:var(--muted);padding:6px 0 0}
-.explain-body p{margin:10px 0}
-.table-scroll{overflow-x:auto}
-table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:420px}
-th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--rule)}
-th{color:var(--ink);font-weight:600}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:var(--ink)}
+/* Sections */
+section.block{padding:72px 0;border-top:1px solid var(--rule)}
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px;margin-bottom:40px;align-items:end}
+.head p{color:var(--ink-2);margin:0;max-width:38em}
 
-.all{padding:72px 0 24px}
-.all h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}
-.all .sub{color:var(--muted);margin:0 0 28px}
-.group{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;border-top:2px solid var(--ink);padding:16px 0 28px}
-.group h3{margin:0;font-size:15px;font-weight:600}
-.passage{padding:0 0 18px}
-.passage h4{margin:0 0 4px;font-size:17px;font-weight:600}
-.passage .when{font-size:14px;color:var(--muted);margin:-2px 0 4px}
-.passage p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--ink)}
-.passage:target h4{background:var(--mark);border-radius:3px;box-shadow:0 0 0 4px var(--mark)}
+/* Box Fit case study */
+.case{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px}
+.case-story h3{font-size:16px;margin:22px 0 6px;color:var(--ink)}
+.case-story h3:first-child{margin-top:0}
+.case-story p{color:var(--ink-2);font-size:16px}
+.stack{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 22px;padding:0;list-style:none}
+.stack li{font-size:13.5px;padding:4px 10px;border-radius:999px;background:var(--paper-2);color:var(--ink-2)}
+.case-links{display:flex;gap:18px;flex-wrap:wrap;font-weight:600;font-size:15.5px}
+.modules{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.module{display:grid;grid-template-columns:200px minmax(0,1fr);gap:22px;padding:20px 0;border-bottom:1px solid var(--rule);align-items:start}
+.module .thumb{border-radius:10px;overflow:hidden;background:var(--stage);aspect-ratio:16/10}
+.module .thumb img{width:100%;height:100%;object-fit:cover}
+.module h3{margin-bottom:6px}
+.module h3 a{text-decoration:none}
+.module h3 a:hover{text-decoration:underline}
+.module p{margin:0 0 8px;color:var(--ink-2);font-size:15.5px}
+.result{font-size:15px;color:var(--ink)}
+.result strong{font-weight:650;font-variant-numeric:tabular-nums}
 
-footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding:24px 0 48px;margin-top:24px}
+/* Experience */
+.jobs{list-style:none;margin:0;padding:0}
+.job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
+.job:first-child{border-top:0;padding-top:0}
+.job .when{color:var(--muted);font-size:15px;font-variant-numeric:tabular-nums}
+.job .where{color:var(--muted);font-size:15px}
+.job h3{margin-bottom:2px}
+.job ul{margin:12px 0 0;padding-left:18px;color:var(--ink-2);font-size:16px}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--amber-ink)}
 
-@media (max-width:600px){
-  .hero{padding-top:48px}
-  form{flex-direction:column}
-  .go{padding:14px}
-  .group{grid-template-columns:1fr}
-  .lead{font-size:20px}
+/* Two-column lists: coursework, skills, education */
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{padding:18px 0;border-top:1px solid var(--rule)}
+.item h3{font-size:17px;margin-bottom:4px}
+.item p{margin:0;color:var(--ink-2);font-size:15.5px}
+.item .meta{color:var(--muted);font-size:14.5px;margin-bottom:4px}
+
+/* Ask */
+.ask{background:var(--ink);color:var(--paper);border-radius:20px;padding:40px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:48px}
+.ask h2{color:var(--paper)}
+.ask .sub{color:#B9BFC6;margin-top:12px;font-size:16px}
+.ask .sub a{color:var(--paper)}
+.ask form{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;height:50px;border-radius:10px;border:1px solid #39414A;background:#1F242A;color:var(--paper);font:inherit;font-size:16.5px;padding:0 16px}
+.ask input::placeholder{color:#8E959E}
+.ask button[type=submit]{height:50px;padding:0 20px;border-radius:10px;border:0;background:var(--amber);color:#1A1206;font:inherit;font-weight:650;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.chips button{font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid #39414A;background:transparent;color:#D6DADF;cursor:pointer}
+.chips button:hover{border-color:#8E959E;color:var(--paper)}
+.answers{margin-top:20px;list-style:none;padding:0}
+.answers li{padding:14px 0;border-top:1px solid #2E353D}
+.answers h3{font-size:16px;color:var(--paper);margin-bottom:4px}
+.answers .sec{color:#8E959E;font-size:13.5px;margin-bottom:4px}
+.answers p{color:#C9CED4;font-size:15px;margin:0}
+.answers mark{background:rgba(233,162,59,.28);color:var(--paper);border-radius:3px;padding:0 2px}
+.answers .none{color:#C9CED4;font-size:15px}
+
+/* Contact */
+.contact{padding:88px 0 40px}
+.contact h2{font-size:clamp(34px,4.6vw,56px);max-width:16em;margin-bottom:18px}
+.contact p{color:var(--ink-2);max-width:36em}
+footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero,.head,.case,.job,.ask{grid-template-columns:1fr;gap:28px}
+  .hero{padding-top:28px}
+  .grid2{grid-template-columns:1fr}
+  .top nav a.opt{display:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .module{grid-template-columns:1fr;gap:12px}
+  .ask{padding:26px 20px}
+  .ask form{flex-direction:column}
+  .stage{aspect-ratio:1/1}
+  .stage-bar{padding:14px 16px}
+  .stage-bar p{font-size:12.5px}
+  .fill b{font-size:24px}
+  .top nav{gap:14px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <span class="me">Ram Mallela</span>
-    <nav>
-      <a href="https://github.com/RamMallela">GitHub</a>
-      <a href="https://www.linkedin.com/in/srirama-mallela-8b5317240">LinkedIn</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="me" href="#">Ram Mallela</a>
+    <nav aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a class="opt" href="#skills">Skills</a>
+      <a href="resume.pdf">Resume</a>
+      <a class="opt" href="https://github.com/RamMallela">GitHub</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-    <section class="hero">
-      <h1>Ask me about my work.</h1>
-      <p class="lead">I'm a software engineer and a data science master's student. Instead of a résumé page, this is a small search engine: ask it a question and it ranks the passages I've written about myself.</p>
-      <form id="ask" role="search">
-        <label class="field">
-          <span class="sr">Your question</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
-          <input id="q" type="search" name="q" autocomplete="off" placeholder="What are you building?">
-        </label>
-        <button class="go" type="submit">Search</button>
-      </form>
-      <ul class="chips" aria-label="Example questions">
-        <li><button type="button">What are you building?</button></li>
-        <li><button type="button">Where have you worked?</button></li>
-        <li><button type="button">What projects have you done?</button></li>
-        <li><button type="button">What AI projects have you built?</button></li>
-        <li><button type="button">Which languages do you use?</button></li>
-        <li><button type="button">How does this page work?</button></li>
-      </ul>
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="name">
+      <div>
+        <h1 id="name">Ram Mallela</h1>
+        <p class="pitch">Software engineer. I build web applications in C#, .NET and SQL Server, and machine learning and optimization systems in Python and PyTorch.</p>
+        <p class="status">Master's in Data Science at Arizona State University, May 2027. <strong>Looking for full-time software engineering roles.</strong></p>
+        <div class="actions">
+          <a class="btn primary" href="#work">See my work</a>
+          <a class="btn quiet" href="resume.pdf">Resume (PDF)</a>
+          <a class="btn quiet" href="https://www.linkedin.com/in/srirama-mallela-8b5317240">LinkedIn</a>
+        </div>
+      </div>
+
+      <figure class="stage" id="stage" style="margin:0">
+        <img class="poster" src="https://raw.githubusercontent.com/RamMallela/box-fit/main/assets/hero.jpg" alt="" aria-hidden="true">
+        <div id="robot" style="position:absolute;inset:0"><div id="robot-view" style="position:absolute;inset:0"></div></div>
+        <figcaption class="stage-bar">
+          <p><span class="k">Live in your browser:</span> a packing robot I trained with reinforcement learning, placing each item from the conveyor as it arrives. <a href="https://rammallela.github.io/box-fit/robot.html">Race it against the heuristic</a></p>
+          <div class="fill" aria-live="off"><b id="fill">0%</b><span id="fill-k">carton filled</span></div>
+        </figcaption>
+      </figure>
     </section>
+  </div>
 
-    <section class="results" id="results" aria-live="polite"></section>
+  <section class="block" id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="work-h">Box Fit</h2>
+        <p>Warehouse packing and shipping, from a single carton to a loaded trailer: the optimization, the physics and two trained models, all running free in the browser.</p>
+      </div>
+      <div class="case">
+        <div class="case-story">
+          <h3>The problem</h3>
+          <p>Every order a warehouse ships raises the same questions. Which carton is smallest? How much padding is worth paying for? Which sizes should be on the shelf? How do pallets go on a truck so every axle stays legal as stops are unloaded? Getting them wrong means paying to ship air, broken goods, or an overweight fine.</p>
+          <h3>How I built it</h3>
+          <p>I start from the real rules (UPS and FedEx packing guidance, US and Canadian axle law, the EU packaging rule) and published research on the same problems, and cite them. Where no public data exists, I generate it by simulation, train in PyTorch, and export the models to plain JavaScript.</p>
+          <p>100 automated tests run on every push, including checks that the Python and JavaScript versions of each model give the same answers. I use Claude and ChatGPT as coding assistants and review and test what they write.</p>
+          <ul class="stack" aria-label="Built with">
+            <li>Python</li><li>PyTorch</li><li>JavaScript</li><li>three.js</li><li>cannon-es physics</li><li>Web Workers</li><li>GitHub Actions</li>
+          </ul>
+          <div class="case-links">
+            <a href="https://rammallela.github.io/box-fit/">Open the app</a>
+            <a href="https://github.com/RamMallela/box-fit">Read the code</a>
+          </div>
+        </div>
 
-    <section class="all" id="all">
-      <h2>Everything the retriever can see</h2>
-      <p class="sub">Every answer above comes from these passages, nothing else.</p>
-      <div id="groups"></div>
-    </section>
-  </main>
+        <ul class="modules">
+          <li class="module">
+            <a class="thumb" href="https://rammallela.github.io/box-fit/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://raw.githubusercontent.com/RamMallela/box-fit/main/assets/decision.png" alt=""></a>
+            <div>
+              <h3><a href="https://rammallela.github.io/box-fit/">Packaging that pays for itself</a></h3>
+              <p>3D bin packing (extreme points and simulated annealing) finds the smallest carton under fragile, upright and crush rules. A neural network trained on 46,000 item outcomes from 20,000 simulated shipments predicts each item's damage risk, so the page picks the cheapest packaging overall, and a physics drop test checks it.</p>
+              <p class="result">Damage AUC <strong>0.987</strong>; <strong>6.7%</strong> lower cost per order than always using full protection.</p>
+            </div>
+          </li>
+          <li class="module">
+            <a class="thumb" href="https://rammallela.github.io/box-fit/robot.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://raw.githubusercontent.com/RamMallela/box-fit/main/assets/demo-robot.gif" alt=""></a>
+            <div>
+              <h3><a href="https://rammallela.github.io/box-fit/robot.html">A robot that learned to pack</a></h3>
+              <p>Online 3D bin packing: items arrive on a conveyor one at a time. A policy trained with PPO on 19,000 simulated conveyors scores every legal placement, so it never breaks a rule.</p>
+              <p class="result"><strong>58.8%</strong> fill on 500 unseen conveyors, against <strong>56.1%</strong> for the best heuristic.</p>
+            </div>
+          </li>
+          <li class="module">
+            <a class="thumb" href="https://rammallela.github.io/box-fit/lab.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://raw.githubusercontent.com/RamMallela/box-fit/main/assets/demo-lab.gif" alt=""></a>
+            <div>
+              <h3><a href="https://rammallela.github.io/box-fit/lab.html">Which carton sizes to stock</a></h3>
+              <p>A p-median optimization over 10,000 orders and 30 candidate sizes, solved in a background worker in about two seconds. Takes your own order history as CSV.</p>
+              <p class="result"><strong>8</strong> well-chosen sizes cost the same as the usual <strong>14</strong>; 12 save <strong>4.2%</strong>.</p>
+            </div>
+          </li>
+          <li class="module">
+            <a class="thumb" href="https://rammallela.github.io/box-fit/trailer.html" tabindex="-1" aria-hidden="true"><img loading="lazy" src="https://raw.githubusercontent.com/RamMallela/box-fit/main/assets/demo-trailer.gif" alt=""></a>
+            <div>
+              <h3><a href="https://rammallela.github.io/box-fit/trailer.html">A trailer legal at every stop</a></h3>
+              <p>Pallets planned for a multi-stop route, with every axle checked on every leg and the federal Bridge Formula applied. Pick the trailer, tractor, fuel and rules (US, California, Canada or your own), or build your own load.</p>
+              <p class="result">Every sample load that's <strong>overweight as listed</strong> becomes <strong>legal on every leg</strong>.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
+  <section class="block" id="experience" aria-labelledby="exp-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="exp-h">Experience</h2>
+        <p>A year as a full-time software engineer and a summer as an AI and software intern at a warehouse fulfillment company, after internships in software and machine learning.</p>
+      </div>
+      <ol class="jobs" reversed>
+        <li class="job">
+          <div><div class="when">May to Aug 2026</div><div class="where">Illinois, USA</div></div>
+          <div>
+            <h3>AI and Software Development Intern, Mail Everything</h3>
+            <ul>
+              <li>Rebuilt the warehouse management system's dashboard into a real-time fulfillment KPI dashboard for client and admin users, in C# on a layered ASP.NET MVC architecture with SQL Server stored procedures.</li>
+              <li>Built order cancellation end to end: four stored procedures, report export controllers and the cancel action, deployed to production.</li>
+              <li>Fixed production issues including Entity Framework NULL-mapping crashes, data truncation, non-deterministic pricing and pagination timeouts on large datasets.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div><div class="when">Aug 2024 to Jul 2025</div><div class="where">Mail Everything</div></div>
+          <div>
+            <h3>Software Engineer, Mail Everything</h3>
+            <ul>
+              <li>Built and maintained client-facing web applications in C#, .NET Framework and SQL Server.</li>
+              <li>Developed responsive, client-specific front-end components and integrated application workflows.</li>
+              <li>Optimized SQL queries and Entity Framework data access, and tuned application performance.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="job">
+          <div><div class="when">Jun to Aug 2023</div><div class="where">Hyderabad, India</div></div>
+          <div>
+            <h3>Software Development Intern, Areteans</h3>
+            <ul><li>Designed and implemented PEGA 8.7 business process workflows for insurance applications from business requirements, and simplified onboarding workflows.</li></ul>
+          </div>
+        </li>
+        <li class="job">
+          <div><div class="when">Jun to Aug 2023</div><div class="where">Hyderabad, India</div></div>
+          <div>
+            <h3>Machine Learning Intern, Covalense Global</h3>
+            <ul><li>Built classification and regression models in Python reaching over 85% accuracy on benchmark datasets, trained neural networks, and automated data collection with Selenium.</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="education" aria-labelledby="edu-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="edu-h">Education and coursework</h2>
+        <p>What I've built in class goes beyond the grades: databases at scale, optimization models and competitive machine learning.</p>
+      </div>
+      <div class="grid2">
+        <div class="item">
+          <div class="meta">Arizona State University, Tempe, May 2027</div>
+          <h3>MS, Data Science, Analytics and Engineering</h3>
+          <p>Concentration in Computing and Decision Analytics.</p>
+        </div>
+        <div class="item">
+          <div class="meta">Mahindra University, Hyderabad, May 2024</div>
+          <h3>BTech, Artificial Intelligence</h3>
+          <p>Projects in deep learning for corrosion detection (VGG16 and ResNet behind a Java app) and energy-saving data reduction in wireless sensor networks.</p>
+        </div>
+        <div class="item">
+          <h3>Data Processing at Scale</h3>
+          <p>Loaded and queried a large Reddit dataset in PostgreSQL; spatial queries in Spark SQL.</p>
+        </div>
+        <div class="item">
+          <h3>Optimization</h3>
+          <p>Linear and integer programming models, such as facility location, in Julia with JuMP and the CPLEX solver.</p>
+        </div>
+        <div class="item">
+          <h3>Data Mining</h3>
+          <p>Kaggle competitions, such as classifying song lyrics by genre with tree-based models.</p>
+        </div>
+        <div class="item">
+          <h3>Database Management</h3>
+          <p>T-SQL stored procedures, functions and cursors on SQL Server, and a team database design for a tourism activity management system.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="skills-h">Skills</h2>
+        <p>Comfortable across the stack, from a stored procedure to a trained model in the browser.</p>
+      </div>
+      <div class="grid2">
+        <div class="item"><h3>Languages</h3><p>C#, Python, SQL (T-SQL), JavaScript, Java, HTML, CSS</p></div>
+        <div class="item"><h3>Backend and web</h3><p>ASP.NET MVC, .NET Framework, Entity Framework, REST APIs, three.js, Web Workers</p></div>
+        <div class="item"><h3>Data</h3><p>SQL Server, PostgreSQL, Spark SQL, stored procedures, query optimization</p></div>
+        <div class="item"><h3>Machine learning</h3><p>PyTorch, scikit-learn, TensorFlow; neural networks, CNNs, gradient boosting, reinforcement learning (PPO)</p></div>
+        <div class="item"><h3>Optimization and simulation</h3><p>Integer programming (JuMP, CPLEX), simulated annealing, p-median, 3D bin packing, rigid-body physics</p></div>
+        <div class="item"><h3>Tools</h3><p>Git, GitHub Actions, Azure, Visual Studio, VS Code, SSMS, Postman, PEGA 8.7, Claude and ChatGPT</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="ask-me" aria-labelledby="ask-h">
+    <div class="wrap">
+      <div class="ask">
+        <div>
+          <h2 id="ask-h">Ask me something</h2>
+          <p class="sub">A small search engine over passages I've written about my work, ranked with BM25 in your browser. No AI model, so it can't make anything up. <a href="ask.html">See how it ranks</a></p>
+        </div>
+        <div>
+          <form id="ask" role="search">
+            <label class="sr" for="q">Your question</label>
+            <input id="q" type="search" autocomplete="off" placeholder="What AI models have you trained?">
+            <button type="submit">Ask</button>
+          </form>
+          <ul class="chips" aria-label="Example questions">
+            <li><button type="button">What AI models have you trained?</button></li>
+            <li><button type="button">Where have you worked?</button></li>
+            <li><button type="button">What have you done with SQL?</button></li>
+            <li><button type="button">Which languages do you use?</button></li>
+          </ul>
+          <ol class="answers" id="answers" aria-live="polite"></ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">I'm looking for full-time software engineering roles from 2027.</h2>
+      <p>Backend, full-stack, or machine learning engineering. If you're hiring or can refer me, I'd be glad to hear from you.</p>
+      <div class="actions" style="margin-top:22px">
+        <a class="btn primary" href="mailto:venkatarama1942@gmail.com">Email me</a>
+        <a class="btn quiet" href="https://www.linkedin.com/in/srirama-mallela-8b5317240">LinkedIn</a>
+        <a class="btn quiet" href="https://github.com/RamMallela">GitHub</a>
+        <a class="btn quiet" href="resume.pdf">Resume (PDF)</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
   <footer>
-    Plain HTML and a BM25 retriever of about a hundred lines, no AI model.
-    <a href="https://github.com/RamMallela/RamMallela">Read the source</a>, or ask a question by
-    <a href="https://github.com/RamMallela/RamMallela/issues/new?title=ask%3A%20">opening an issue</a> and the same retriever replies.
+    <span>Ram Mallela</span>
+    <span>Plain HTML. The robot above is the real trained model, loaded from <a href="https://github.com/RamMallela/box-fit">Box Fit</a>.</span>
   </footer>
 </div>
 
 <script>
-// The retriever. Kept identical to scripts/retriever.py so the site and the issue bot agree.
-const STOPWORDS = new Set(`a an the and or but of to in on at for with by from as is are was were be been
-being do does did have has had i me my mine you your yours he she it its we our
-they them their what which who whom whose when where why how this that these those
-there here can could would should will shall may might must about into over under
-again further then once so than too very just also any some all each other such
-only own same not no nor up down out off tell please know want like get got use used using`.split(/\s+/));
+// A hairline under the top bar once the page scrolls.
+const topBar = document.getElementById("top");
+addEventListener("scroll", () => topBar.classList.toggle("scrolled", scrollY > 8), { passive: true });
+</script>
 
-const EXPANSIONS = {
-  work:["experience","engineer","intern"], worked:["experience","engineer","intern"],
-  job:["experience","engineer","intern"], jobs:["experience","engineer","intern"],
-  school:["university","master","coursework"], study:["university","master","coursework"],
-  education:["university","master","bachelor","coursework"], degree:["master","bachelor"], internship:["intern"], internships:["intern"],
-  hire:["looking","roles"], hiring:["looking","roles"], reach:["contact","linkedin"],
-  email:["contact","linkedin"], tech:["languages","tools"], stack:["languages","tools"],
-  project:["building","built"], projects:["building","built"],
-  rag:["retrieval","augmented","generation"], llm:["language","model"], llms:["language","model"],
-  ai:["machine","learning","neural","model"], ml:["machine","learning","neural","model"],
-  rl:["reinforcement","learning","ppo"], deep:["neural","learning"],
-  optimize:["optimization","search"],
-  robotics:["robot"], logistics:["warehouse","shipping","trailer"]
-};
+<script type="module">
+import { BM25, highlight, esc } from "./retriever.js";
 
-function stem(t){
-  if (t.endsWith("'s")) t = t.slice(0,-2);
-  if (t.length > 5 && t.endsWith("ing")) return t.slice(0,-3);
-  if (t.length > 4 && t.endsWith("ies")) return t.slice(0,-3) + "y";
-  if (t.length > 4 && t.endsWith("ed")) return t.slice(0,-2);
-  if (t.length > 3 && t.endsWith("s") && !t.endsWith("ss")) return t.slice(0,-1);
-  return t;
-}
-function rawTokens(text){
-  return (text.toLowerCase().replace(/’/g,"'").match(/[a-z0-9]+(?:'[a-z]+)?/g) || [])
-    .map(t => t.replace(/'s$/,""));
-}
-const tokenize = text => rawTokens(text).filter(t => !STOPWORDS.has(t)).map(stem);
+const $ = (s) => document.querySelector(s);
+let engine = null;
+const ready = fetch("corpus.json").then((r) => r.json()).then((d) => { engine = new BM25(d.passages); });
 
-function queryTerms(q){
-  const base = rawTokens(q).filter(t => !STOPWORDS.has(t));
-  const terms = [...new Set(base.map(stem))];
-  const expanded = [];
-  for (const t of base) for (const e of (EXPANSIONS[t] || [])) {
-    const s = stem(e);
-    if (!terms.includes(s) && !expanded.includes(s)) expanded.push(s);
-  }
-  return {terms, expanded};
-}
-
-class BM25 {
-  constructor(passages, k1 = 1.2, b = 0.75){
-    this.passages = passages; this.k1 = k1; this.b = b;
-    this.docs = passages.map(p => tokenize(`${p.section} ${p.title} ${p.text}`));
-    this.avgdl = this.docs.reduce((n,d) => n + d.length, 0) / this.docs.length;
-    this.df = {};
-    for (const d of this.docs) for (const t of new Set(d)) this.df[t] = (this.df[t] || 0) + 1;
-  }
-  idf(t){ const n = this.docs.length, df = this.df[t] || 0; return Math.log(1 + (n - df + .5) / (df + .5)); }
-  search(q, k = 4){
-    const {terms, expanded} = queryTerms(q);
-    const weighted = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.8])];
-    const out = [];
-    this.passages.forEach((p, i) => {
-      const doc = this.docs[i]; let score = 0; const hits = [];
-      for (const [t, w] of weighted) {
-        const tf = doc.filter(x => x === t).length;
-        if (!tf) continue;
-        score += w * this.idf(t) * tf * (this.k1 + 1) / (tf + this.k1 * (1 - this.b + this.b * doc.length / this.avgdl));
-        hits.push(t);
-      }
-      if (score > 0) out.push({passage: p, score: Math.round(score * 100) / 100, hits});
-    });
-    out.sort((a,b) => b.score - a.score);
-    // Drop weak matches (under 30% of the best) so one stray word doesn't pull in an unrelated passage.
-    const kept = out.filter(h => h.score >= 0.3 * (out[0] ? out[0].score : 0));
-    return {hits: newestFirst(kept.slice(0,k)), terms, expanded};
-  }
-}
-
-// BM25 picks which passages to show; this decides their order.
-// Undated passages keep score order and come first, then dated ones newest first.
-// Array.prototype.sort is stable, so ties keep score order (same as Python).
-function newestFirst(hits){
-  const undated = hits.filter(h => !h.passage.end);
-  const dated = hits.filter(h => h.passage.end).sort((a,b) => b.passage.end.localeCompare(a.passage.end));
-  return [...undated, ...dated];
-}
-
-// Rendering
-const $ = s => document.querySelector(s);
-const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let engine;
-
-function highlight(text, hitTerms){
-  const set = new Set(hitTerms);
-  return esc(text).replace(/[A-Za-z0-9]+(?:['’][A-Za-z]+)?/g, w => {
-    const t = w.toLowerCase().replace(/’/g,"'").replace(/'s$/,"");
-    return !STOPWORDS.has(t) && set.has(stem(t)) ? `<mark>${w}</mark>` : w;
-  });
-}
-
-function render(q){
-  const box = $("#results");
-  if (!q.trim()) { box.innerHTML = ""; return; }
-  const t0 = performance.now();
-  const {hits, terms, expanded} = engine.search(q);
-  const ms = (performance.now() - t0).toFixed(1);
-  const n = engine.passages.length;
-
-  let html = `<p class="status">${hits.length ? `<strong>${hits.length}</strong> of ${n} passages matched` : `No passages matched`} <q>${esc(q)}</q>, ranked in ${ms} ms${hits.some(h => h.passage.end) ? ", dated ones newest first" : ""}.</p>`;
-  if (!hits.length) {
-    html += `<div class="empty">None of the ${n} passages mention ${terms.length ? terms.map(t => `<code>${esc(t)}</code>`).join(", ") : "those words"}. Try a suggestion above, or ask about my experience, projects, education or skills.</div>`;
-  } else {
-    const top = Math.max(...hits.map(h => h.score));
-    html += `<ol class="hits">` + hits.map(h => `
-      <li class="hit">
-        <div>
-          <h3>${esc(h.passage.title)}</h3>
-          <div class="meta"><span>${esc(h.passage.section)}${h.passage.when ? `, ${esc(h.passage.when)}` : ""}</span>
-            <span class="bar" role="img" aria-label="Relative score ${Math.round(100*h.score/top)}%"><i style="width:${(100*h.score/top).toFixed(0)}%"></i></span>
-            <span class="score">${h.score.toFixed(2)}</span></div>
-          <p>${highlight(h.passage.text, h.hits)}</p>
-          <a class="context" href="#${h.passage.id}">See it with the rest</a>
-        </div>
-      </li>`).join("") + `</ol>`;
-  }
-  const rows = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.8])]
-    .map(([t,w]) => `<tr><td><code>${esc(t)}</code></td><td>${engine.df[t] || 0} of ${n}</td><td>${engine.idf(t).toFixed(2)}</td><td>${w === 1 ? "your words" : "added (0.8 weight)"}</td></tr>`).join("");
-  html += `<details class="explain"><summary>How these were ranked</summary><div class="explain-body">
-    <p>Your question was cut into terms, common words like “what” and “the” were dropped, and endings were trimmed so “building” matches “build”. Each passage gets a BM25 score: terms that appear in few passages count more (the weight below), repeated terms help with diminishing returns, and long passages are slightly penalised.</p>
-    ${rows ? `<div class="table-scroll"><table><thead><tr><th>Term</th><th>Appears in</th><th>Weight</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
-    <p>Settings: <code>k1 = 1.2</code>, <code>b = 0.75</code>. BM25 picks which passages make the list; jobs and degrees are then shown newest first. Bars show each score relative to the best match.</p>
-  </div></details>`;
-  box.innerHTML = html;
-}
-
-function renderAll(passages){
-  const order = ["About","Experience","Projects","Education","Skills","Activities"];
-  const groups = {};
-  for (const p of passages) (groups[p.section] ||= []).push(p);
-  $("#groups").innerHTML = Object.keys(groups).sort((a,b) => order.indexOf(a) - order.indexOf(b)).map(sec => `
-    <div class="group"><h3>${esc(sec)}</h3><div>${groups[sec].map(p => `
-      <article class="passage" id="${esc(p.id)}"><h4>${esc(p.title)}</h4>${p.when ? `<div class="when">${esc(p.when)}</div>` : ""}<p>${esc(p.text)}</p></article>`).join("")}
-    </div></div>`).join("");
-}
-
-function ask(q, push = true){
+async function ask(q) {
   $("#q").value = q;
-  render(q);
-  if (push) { const u = new URL(location); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); history.replaceState(null, "", u); }
+  await ready.catch(() => {});
+  const box = $("#answers");
+  if (!engine) { box.innerHTML = `<li class="none">The search didn't load. <a href="ask.html">Try the full page.</a></li>`; return; }
+  if (!q.trim()) { box.innerHTML = ""; return; }
+  const { hits } = engine.search(q, 3);
+  box.innerHTML = hits.length
+    ? hits.map((h) => `<li><div class="sec">${esc(h.passage.section)}${h.passage.when ? `, ${esc(h.passage.when)}` : ""}</div><h3>${esc(h.passage.title)}</h3><p>${highlight(h.passage.text, h.hits)}</p></li>`).join("")
+    : `<li class="none">Nothing I've written matches that. Try asking about my experience, projects, education or skills.</li>`;
 }
+$("#ask").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
+document.querySelectorAll(".chips button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
+</script>
 
-// One orchestrated moment on first load: type the first question, then answer it.
-function typeIn(q){
-  const input = $("#q");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return ask(q, false);
-  let i = 0;
-  const tick = () => { input.value = q.slice(0, ++i); i < q.length ? setTimeout(tick, 38) : ask(q, false); };
-  setTimeout(tick, 500);
-}
+<script type="module">
+// The live robot: Box Fit's own code and trained policy, loaded from the same site. If anything
+// fails to load, the still image stays and the page works as before.
+const stage = document.getElementById("stage");
+const fillEl = document.getElementById("fill");
+const BOXFIT = new URL("../box-fit/", location.href).href;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-$("#ask").addEventListener("submit", e => { e.preventDefault(); ask($("#q").value); });
-document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
-
-fetch("corpus.json")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(data => {
-    engine = new BM25(data.passages);
-    renderAll(data.passages);
-    const fromUrl = new URL(location).searchParams.get("q");
-    if (fromUrl) ask(fromUrl, false);
-    else if (!location.hash) typeIn("What are you building?");
-  })
-  .catch(() => {
-    $("#results").innerHTML = `<div class="empty">The passages didn't load, so there's nothing to search yet. If you opened this file straight from your computer, run <code>python -m http.server</code> in the <code>docs</code> folder and open <code>localhost:8000</code> instead.</div>`;
+function loadThree() {
+  if (window.THREE) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const s = Object.assign(document.createElement("script"), { src: "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js", onload: res, onerror: rej });
+    document.head.append(s);
   });
+}
+
+async function start() {
+  await loadThree();
+  const [{ BIN, candidates, place, newState, utilization, sequence, createPolicy }, { createViewer }] =
+    await Promise.all([import(BOXFIT + "robot.js"), import(BOXFIT + "viewer.js")]);
+  const policy = createPolicy(await (await fetch(BOXFIT + "model/robot-policy.json")).json());
+  // Let the page scroll over the robot: wheel events stop here instead of zooming the 3D view.
+  const outer = document.getElementById("robot"), host = document.getElementById("robot-view");
+  outer.addEventListener("wheel", (e) => { if (!e.fromPage) e.stopPropagation(); }, { capture: true });
+  const zoomOut = () => { const e = new WheelEvent("wheel", { deltaY: 330, cancelable: true }); e.fromPage = true; host.dispatchEvent(e); };
+  const viewer = createViewer(host, { label: (it) => `${it.name}: ${it.l} × ${it.w} × ${it.h} in` });
+  stage.classList.add("live");
+
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.15 }).observe(stage);
+  const waitVisible = () => new Promise((res) => { const t = () => (visible && !document.hidden ? res() : setTimeout(t, 300)); t(); });
+  const asPlaced = (item, c) => ({ ...item, x: c.x, y: c.y, z: c.z, l: c.l, w: c.w, h: c.h, line: item.id });
+
+  let seed = 36;
+  for (;;) {
+    const items = sequence(seed).slice(0, 36);
+    const S = newState();
+    const cell = viewer.live([BIN], { robot: true, labels: [] });
+    zoomOut(); // framed for one carton and the gantry, not Box Fit's two-carton layout
+    fillEl.textContent = "0%";
+    for (let t = 0; t < items.length; t++) {
+      await waitVisible();
+      cell.queue(items.slice(t));
+      const cs = candidates(S, items[t], items[t + 1] ?? null);
+      if (cs.length) {
+        const c = cs[policy.pick(cs)];
+        place(S, items[t], c);
+        await cell.place(0, asPlaced(items[t], c), { speed: 1.6 });
+      } else {
+        await cell.divert({ speed: 1.6 });
+      }
+      fillEl.textContent = `${Math.round(utilization(S) * 100)}%`;
+    }
+    await new Promise((r) => setTimeout(r, 3500));
+    seed += 1;
+  }
+}
+
+if (!reduced) {
+  // Start once the page has painted, so the 3D never delays the first view.
+  const go = () => start().catch(() => stage.classList.remove("live"));
+  "requestIdleCallback" in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 600);
+} else {
+  document.getElementById("fill-k").textContent = "learned policy, on unseen conveyors";
+  fillEl.textContent = "58.8%";
+}
 </script>
 </body>
 </html>

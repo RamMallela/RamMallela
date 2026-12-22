@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ram Mallela: ask me about my work</title>
+<meta name="description" content="Ram Mallela is a software engineer and data science student. Ask this page a question and a BM25 retriever finds the answer.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔎</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --rule:#D5DCE4; --track:#E4E9EF;
+  --ink:#14202E; --muted:#56667A; --accent:#B5781A; --button:#F0B455; --button-ink:#14202E;
+  --mark:#FBE3A6; --focus:#2F6FB0;
+  --sans:"Schibsted Grotesk",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0F1722; --surface:#172233; --rule:#263447; --track:#223047;
+    --ink:#E6EBF0; --muted:#93A1B1; --accent:#F0B455; --button:#F0B455; --button-ink:#14202E;
+    --mark:#5A4520; --focus:#7FB2E5;
+    color-scheme:dark;
+  }
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 24px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+.top{display:flex;justify-content:space-between;align-items:center;padding:28px 0 0}
+.top nav{display:flex;gap:20px;font-size:15px}
+.top .me{font-weight:600}
+
+.hero{padding:72px 0 8px}
+h1{font-size:clamp(44px,8vw,76px);line-height:1;letter-spacing:-.035em;font-weight:700;margin:0 0 20px}
+.lead{font-family:var(--serif);font-size:22px;line-height:1.45;color:var(--muted);margin:0 0 36px;max-width:34em}
+
+form{display:flex;gap:10px}
+.field{flex:1;position:relative}
+.field svg{position:absolute;left:16px;top:50%;translate:0 -50%;color:var(--muted);pointer-events:none}
+input[type=search]{width:100%;font:inherit;font-size:18px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:15px 16px 15px 46px;appearance:none}
+input[type=search]::placeholder{color:var(--muted)}
+input[type=search]:focus-visible{outline:3px solid var(--focus);outline-offset:0;border-color:transparent}
+button{font:inherit;cursor:pointer}
+.go{font-weight:600;background:var(--button);color:var(--button-ink);border:0;border-radius:10px;padding:0 22px}
+.go:active{translate:0 1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.chips button{font-size:15px;background:transparent;color:var(--ink);border:1px solid var(--rule);border-radius:999px;padding:6px 14px}
+.chips button:hover{border-color:var(--muted)}
+
+.results{padding:40px 0 8px;min-height:220px}
+.status{color:var(--muted);font-size:15px;margin:0 0 20px}
+.status strong{color:var(--ink);font-weight:600}
+ol.hits{list-style:none;margin:0;padding:0;counter-reset:hit}
+.hit{counter-increment:hit;display:grid;grid-template-columns:28px 1fr;column-gap:8px;padding:22px 0;border-top:1px solid var(--rule)}
+.hit::before{content:counter(hit);font-weight:600;color:var(--muted);font-size:15px;padding-top:2px}
+.hit h3{margin:0;font-size:19px;line-height:1.3;font-weight:600}
+.meta{display:flex;align-items:center;gap:14px;margin:6px 0 12px;font-size:14px;color:var(--muted)}
+.bar{flex:0 1 220px;height:7px;border-radius:4px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transform-origin:left;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+.score{font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink)}
+.hit p{font-family:var(--serif);font-size:19px;line-height:1.55;margin:0}
+mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.context{display:inline-block;margin-top:10px;font-size:15px}
+@keyframes grow{from{transform:scaleX(0)}}
+
+.empty{border-top:1px solid var(--rule);padding:22px 0;font-family:var(--serif);font-size:19px}
+
+details.explain{margin:8px 0 0;border-top:1px solid var(--rule);padding-top:14px}
+details.explain summary{cursor:pointer;font-weight:600;font-size:15px}
+.explain-body{font-size:15px;color:var(--muted);padding:6px 0 0}
+.explain-body p{margin:10px 0}
+.table-scroll{overflow-x:auto}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:420px}
+th,td{text-align:left;padding:6px 18px 6px 0;border-bottom:1px solid var(--rule)}
+th{color:var(--ink);font-weight:600}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;color:var(--ink)}
+
+.all{padding:72px 0 24px}
+.all h2{font-size:30px;letter-spacing:-.02em;margin:0 0 8px}
+.all .sub{color:var(--muted);margin:0 0 28px}
+.group{display:grid;grid-template-columns:150px 1fr;gap:8px 24px;border-top:2px solid var(--ink);padding:16px 0 28px}
+.group h3{margin:0;font-size:15px;font-weight:600}
+.passage{padding:0 0 18px}
+.passage h4{margin:0 0 4px;font-size:17px;font-weight:600}
+.passage .when{font-size:14px;color:var(--muted);margin:-2px 0 4px}
+.passage p{margin:0;font-family:var(--serif);font-size:18px;line-height:1.55;color:var(--ink)}
+.passage:target h4{background:var(--mark);border-radius:3px;box-shadow:0 0 0 4px var(--mark)}
+
+footer{color:var(--muted);font-size:15px;border-top:1px solid var(--rule);padding:24px 0 48px;margin-top:24px}
+
+@media (max-width:600px){
+  .hero{padding-top:48px}
+  form{flex-direction:column}
+  .go{padding:14px}
+  .group{grid-template-columns:1fr}
+  .lead{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="me" href="./">Ram Mallela</a>
+    <nav>
+      <a href="./">Portfolio</a>
+      <a href="https://github.com/RamMallela">GitHub</a>
+      <a href="https://www.linkedin.com/in/srirama-mallela-8b5317240">LinkedIn</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Ask me about my work.</h1>
+      <p class="lead">A small search engine over passages I've written about my work. Ask it a question and it ranks them with BM25, in your browser, with no AI model involved.</p>
+      <form id="ask" role="search">
+        <label class="field">
+          <span class="sr">Your question</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+          <input id="q" type="search" name="q" autocomplete="off" placeholder="What AI models have you trained?">
+        </label>
+        <button class="go" type="submit">Search</button>
+      </form>
+      <ul class="chips" aria-label="Example questions">
+        <li><button type="button">What have you built?</button></li>
+        <li><button type="button">Where have you worked?</button></li>
+        <li><button type="button">What projects have you done?</button></li>
+        <li><button type="button">What AI projects have you built?</button></li>
+        <li><button type="button">Which languages do you use?</button></li>
+        <li><button type="button">How does this page work?</button></li>
+      </ul>
+    </section>
+
+    <section class="results" id="results" aria-live="polite"></section>
+
+    <section class="all" id="all">
+      <h2>Everything the retriever can see</h2>
+      <p class="sub">Every answer above comes from these passages, nothing else.</p>
+      <div id="groups"></div>
+    </section>
+  </main>
+
+  <footer>
+    Plain HTML and a BM25 retriever of about a hundred lines, no AI model.
+    <a href="https://github.com/RamMallela/RamMallela">Read the source</a>, or ask a question by
+    <a href="https://github.com/RamMallela/RamMallela/issues/new?title=ask%3A%20">opening an issue</a> and the same retriever replies.
+  </footer>
+</div>
+
+<script type="module">
+import { STOPWORDS, BM25, highlight, esc, stem } from "./retriever.js";
+// Rendering
+const $ = s => document.querySelector(s);
+let engine;
+
+function render(q){
+  const box = $("#results");
+  if (!q.trim()) { box.innerHTML = ""; return; }
+  const t0 = performance.now();
+  const {hits, terms, expanded} = engine.search(q);
+  const ms = (performance.now() - t0).toFixed(1);
+  const n = engine.passages.length;
+
+  let html = `<p class="status">${hits.length ? `<strong>${hits.length}</strong> of ${n} passages matched` : `No passages matched`} <q>${esc(q)}</q>, ranked in ${ms} ms${hits.some(h => h.passage.end) ? ", dated ones newest first" : ""}.</p>`;
+  if (!hits.length) {
+    html += `<div class="empty">None of the ${n} passages mention ${terms.length ? terms.map(t => `<code>${esc(t)}</code>`).join(", ") : "those words"}. Try a suggestion above, or ask about my experience, projects, education or skills.</div>`;
+  } else {
+    const top = Math.max(...hits.map(h => h.score));
+    html += `<ol class="hits">` + hits.map(h => `
+      <li class="hit">
+        <div>
+          <h3>${esc(h.passage.title)}</h3>
+          <div class="meta"><span>${esc(h.passage.section)}${h.passage.when ? `, ${esc(h.passage.when)}` : ""}</span>
+            <span class="bar" role="img" aria-label="Relative score ${Math.round(100*h.score/top)}%"><i style="width:${(100*h.score/top).toFixed(0)}%"></i></span>
+            <span class="score">${h.score.toFixed(2)}</span></div>
+          <p>${highlight(h.passage.text, h.hits)}</p>
+          <a class="context" href="#${h.passage.id}">See it with the rest</a>
+        </div>
+      </li>`).join("") + `</ol>`;
+  }
+  const rows = [...terms.map(t => [t,1]), ...expanded.map(t => [t,.8])]
+    .map(([t,w]) => `<tr><td><code>${esc(t)}</code></td><td>${engine.df[t] || 0} of ${n}</td><td>${engine.idf(t).toFixed(2)}</td><td>${w === 1 ? "your words" : "added (0.8 weight)"}</td></tr>`).join("");
+  html += `<details class="explain"><summary>How these were ranked</summary><div class="explain-body">
+    <p>Your question was cut into terms, common words like “what” and “the” were dropped, and endings were trimmed so “building” matches “build”. Each passage gets a BM25 score: terms that appear in few passages count more (the weight below), repeated terms help with diminishing returns, and long passages are slightly penalised.</p>
+    ${rows ? `<div class="table-scroll"><table><thead><tr><th>Term</th><th>Appears in</th><th>Weight</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table></div>` : ""}
+    <p>Settings: <code>k1 = 1.2</code>, <code>b = 0.75</code>. BM25 picks which passages make the list; jobs and degrees are then shown newest first. Bars show each score relative to the best match.</p>
+  </div></details>`;
+  box.innerHTML = html;
+}
+
+function renderAll(passages){
+  const order = ["About","Experience","Projects","Education","Skills","Activities"];
+  const groups = {};
+  for (const p of passages) (groups[p.section] ||= []).push(p);
+  $("#groups").innerHTML = Object.keys(groups).sort((a,b) => order.indexOf(a) - order.indexOf(b)).map(sec => `
+    <div class="group"><h3>${esc(sec)}</h3><div>${groups[sec].map(p => `
+      <article class="passage" id="${esc(p.id)}"><h4>${esc(p.title)}</h4>${p.when ? `<div class="when">${esc(p.when)}</div>` : ""}<p>${esc(p.text)}</p></article>`).join("")}
+    </div></div>`).join("");
+}
+
+function ask(q, push = true){
+  $("#q").value = q;
+  render(q);
+  if (push) { const u = new URL(location); q ? u.searchParams.set("q", q) : u.searchParams.delete("q"); history.replaceState(null, "", u); }
+}
+
+// One orchestrated moment on first load: type the first question, then answer it.
+function typeIn(q){
+  const input = $("#q");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return ask(q, false);
+  let i = 0;
+  const tick = () => { input.value = q.slice(0, ++i); i < q.length ? setTimeout(tick, 38) : ask(q, false); };
+  setTimeout(tick, 500);
+}
+
+$("#ask").addEventListener("submit", e => { e.preventDefault(); ask($("#q").value); });
+document.querySelectorAll(".chips button").forEach(b => b.addEventListener("click", () => ask(b.textContent)));
+
+fetch("corpus.json")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    engine = new BM25(data.passages);
+    renderAll(data.passages);
+    const fromUrl = new URL(location).searchParams.get("q");
+    if (fromUrl) ask(fromUrl, false);
+    else if (!location.hash) typeIn("What AI models have you trained?");
+  })
+  .catch(() => {
+    $("#results").innerHTML = `<div class="empty">The passages didn't load, so there's nothing to search yet. If you opened this file straight from your computer, run <code>python -m http.server</code> in the <code>docs</code> folder and open <code>localhost:8000</code> instead.</div>`;
+  });
+</script>
+</body>
+</html>

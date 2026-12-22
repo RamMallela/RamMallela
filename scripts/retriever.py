@@ -1,6 +1,6 @@
 """A tiny BM25 retriever over docs/corpus.json.
 
-Kept deliberately identical to the JavaScript version in docs/index.html,
+Kept deliberately identical to the JavaScript version in docs/retriever.js,
 so the website and the issue bot always give the same answer.
 """
 import json

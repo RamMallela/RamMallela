@@ -42,6 +42,6 @@ Open a new issue on the profile repo titled `ask: where have you worked?`. Withi
 
 ## Changing what it says
 
-Everything the site and bot know lives in `docs/corpus.json`. Each passage has a section, a title and some text. Edit, push, done. If you add a section name, add it to the `order` list near the bottom of `docs/index.html` so it sorts where you want.
+Everything the site and bot know lives in `docs/corpus.json`. Each passage has a section, a title and some text. Edit, push, done. If you add a section name, add it to the `order` list near the bottom of `docs/ask.html` so it sorts where you want.
 
 To preview the site on your own computer: `cd D:\RamMallela\docs`, then `python -m http.server 8000`, and open http://localhost:8000. (Opening `index.html` directly won't load the passages.)
