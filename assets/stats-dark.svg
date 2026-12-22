@@ -1,21 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="190" viewBox="0 0 840 190" role="img" aria-label="GitHub activity for RamMallela">
 <style>.seg{transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.7,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}@media (prefers-reduced-motion:reduce){.seg{animation:none}}</style>
 <rect x="0.5" y="0.5" width="839" height="189" rx="10" fill="#172233" stroke="#263447"/>
-<text x="32" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">27</text>
+<text x="32" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">33</text>
 <text x="32" y="86" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">contributions this year</text>
-<text x="232" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">2</text>
+<text x="232" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">3</text>
 <text x="232" y="86" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">public repositories</text>
 <text x="432" y="62" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="650" fill="#E6EBF0">0</text>
 <text x="432" y="86" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#8A98A8">stars</text>
 <clipPath id="bar"><rect x="32" y="116" width="776" height="10" rx="5"/></clipPath><g clip-path="url(#bar)">
-<rect class="seg" style="animation-delay:0.00s" x="32.0" y="116" width="616.6" height="10" fill="#F0B455"/>
-<rect class="seg" style="animation-delay:0.12s" x="648.1" y="116" width="92.3" height="10" fill="#C98E35"/>
-<rect class="seg" style="animation-delay:0.24s" x="739.9" y="116" width="68.6" height="10" fill="#8E6A2C"/>
+<rect class="seg" style="animation-delay:0.00s" x="32.0" y="116" width="448.9" height="10" fill="#F0B455"/>
+<rect class="seg" style="animation-delay:0.12s" x="480.4" y="116" width="140.1" height="10" fill="#C98E35"/>
+<rect class="seg" style="animation-delay:0.24s" x="620.0" y="116" width="114.1" height="10" fill="#8E6A2C"/>
+<rect class="seg" style="animation-delay:0.36s" x="733.6" y="116" width="50.1" height="10" fill="#6F8399"/>
+<rect class="seg" style="animation-delay:0.48s" x="783.1" y="116" width="21.4" height="10" fill="#4D6079"/>
+<rect class="seg" style="animation-delay:0.60s" x="804.1" y="116" width="4.4" height="10" fill="#36475D"/>
 </g>
 <circle cx="37" cy="153" r="5" fill="#F0B455"/>
-<text x="48" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">Jupyter Notebook 79%</text>
+<text x="48" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">Jupyter Notebook 58%</text>
 <circle cx="219.0" cy="153" r="5" fill="#C98E35"/>
-<text x="230.0" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">JavaScript 12%</text>
-<circle cx="358.4" cy="153" r="5" fill="#8E6A2C"/>
-<text x="369.4" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">Python 9%</text>
+<text x="230.0" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">C# 18%</text>
+<circle cx="301.6" cy="153" r="5" fill="#8E6A2C"/>
+<text x="312.6" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">JavaScript 15%</text>
+<circle cx="441.0" cy="153" r="5" fill="#6F8399"/>
+<text x="452.0" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">Python 6%</text>
+<circle cx="544.9" cy="153" r="5" fill="#4D6079"/>
+<text x="555.9" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">CSS 3%</text>
+<circle cx="627.5" cy="153" r="5" fill="#36475D"/>
+<text x="638.5" y="158" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" fill="#E6EBF0">Other 1%</text>
 </svg>
