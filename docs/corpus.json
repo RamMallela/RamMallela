@@ -17,7 +17,7 @@
    "id": "fulfillment-api",
    "section": "Projects",
    "title": "Fulfillment API, a backend that stays correct",
-   "text": "Fulfillment API is an order-fulfillment backend I built in C# and ASP.NET Core on .NET 10. It takes orders, reserves stock, moves each order through picking, packing and shipping, and sends signed webhooks for every change. It is built to stay correct under concurrency, retries and crashes, with 46 xUnit tests and a Docker build in GitHub Actions. Code at github.com/RamMallela/fulfillment-api."
+   "text": "Fulfillment API is an order-fulfillment backend I built in C#, ASP.NET Core on .NET 10 and PostgreSQL. It takes orders, reserves stock, moves each order through picking, packing and shipping, and sends signed webhooks for every change. It is built to stay correct under concurrency, retries and crashes, with 65 xUnit tests, a load test and a Docker Compose check in GitHub Actions. Code at github.com/RamMallela/fulfillment-api."
   },
   {
    "id": "fulfillment-guarantees",
@@ -30,6 +30,12 @@
    "section": "Projects",
    "title": "Fulfillment API: the control room in WebAssembly",
    "text": "The Fulfillment API control room is a live page where the real C# engine runs in your browser, compiled to WebAssembly. Five experiments let you send 50 orders at once, lose a response and retry, crash the process mid-change, take the webhook receiver down, and run an order board. Each has a switch that turns its safeguard off so you can watch what breaks. Try it at rammallela.github.io/fulfillment-api."
+  },
+  {
+   "id": "fulfillment-postgres",
+   "section": "Projects",
+   "title": "Fulfillment API: PostgreSQL and load testing",
+   "text": "Fulfillment API stores orders in PostgreSQL through Npgsql and plain SQL. Each change is one transaction with version checks, a CHECK constraint refuses to reserve more stock than is on hand, and dispatchers claim webhook deliveries with FOR UPDATE SKIP LOCKED so several API instances can share one database. A load test in CI measured about 500 orders a second, and 200 simultaneous orders for 50 lamps allocated exactly 50. It also found that retries piled up under contention, which I fixed with jittered exponential backoff."
   },
   {
    "id": "box-fit-packing",

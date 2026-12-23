@@ -269,7 +269,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
     <div class="wrap">
       <div class="head">
         <h2 id="api-h">Fulfillment API</h2>
-        <p>An order-fulfillment backend in C# and ASP.NET Core on .NET 10, built to stay correct when things go wrong, with a live control room where you can try to break it.</p>
+        <p>An order-fulfillment backend in C#, ASP.NET Core and PostgreSQL, built to stay correct when things go wrong, with a live control room where you can try to break it.</p>
       </div>
       <div class="case">
         <div class="case-story">
@@ -277,9 +277,9 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
           <p>Backends rarely fail on the happy path. They fail when 50 customers buy the last 10 units at once, when a client retries a request that already succeeded, or when the process dies between saving an order and telling anyone about it.</p>
           <h3>How I built it</h3>
           <p>Optimistic concurrency with versioned commits, idempotency keys, a transactional outbox with retries and signed webhooks, ETags, RFC 9457 problem details, rate limiting and health checks. The control room runs the same C# engine in your browser, compiled to WebAssembly, with a switch to turn each safeguard off and watch what breaks.</p>
-          <p>46 xUnit tests, including end-to-end tests over real HTTP, and a Docker build run on every push.</p>
+          <p>Orders live in PostgreSQL, through plain SQL: version-checked transactions, a CHECK constraint against overselling, and <code>FOR UPDATE SKIP LOCKED</code> so several API instances can share the webhook outbox. 65 xUnit tests run on every push, the database ones against a real PostgreSQL, along with a load test and a Docker Compose check.</p>
           <ul class="stack" aria-label="Built with">
-            <li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>xUnit</li><li>Docker</li><li>WebAssembly</li><li>GitHub Actions</li>
+            <li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>xUnit</li><li>Docker</li><li>WebAssembly</li><li>GitHub Actions</li>
           </ul>
           <div class="case-links">
             <a href="https://rammallela.github.io/fulfillment-api/">Open the control room</a>
@@ -292,6 +292,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
             <li class="module plain"><div><h3>No overselling</h3><p>50 simultaneous orders for 10 lamps: exactly 10 allocated, 40 backordered. Commits that lose a race re-read the stock and decide again.</p></div></li>
             <li class="module plain"><div><h3>Retries can't duplicate</h3><p>A retried request with the same Idempotency-Key gets the original order back, even 20 identical retries at once.</p></div></li>
             <li class="module plain"><div><h3>No lost events</h3><p>Webhooks are written in the same commit as the change and survive a crash; delivery retries with exponential backoff and an HMAC signature.</p></div></li>
+            <li class="module plain"><div><h3>Load tested on PostgreSQL</h3><p>About 500 orders a second on a GitHub-hosted runner, with reads at 1.9 ms p50. 200 simultaneous orders for the last 50 lamps allocate exactly 50. The load test found a retry pile-up under contention, which jittered backoff fixed.</p></div></li>
           </ul>
         </div>
       </div>
