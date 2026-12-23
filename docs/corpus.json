@@ -1,161 +1,179 @@
 {
-  "_note": "Every answer on the site and from the issue bot comes from these passages. Edit them here and both update. 'end' (YYYY-MM) sorts dated results newest first; 'when' is shown next to them.",
-  "passages": [
-    {
-      "id": "about",
-      "section": "About",
-      "title": "Who I am",
-      "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a software engineer and a master's student in Data Science, Analytics and Engineering at Arizona State University, with a bachelor's degree in artificial intelligence. At Mail Everything I built features for a warehouse management web application in C#, ASP.NET MVC and SQL Server. In my own projects I build machine learning, reinforcement learning and optimization systems, mostly in Python, PyTorch and JavaScript."
-    },
-    {
-      "id": "box-fit",
-      "section": "Projects",
-      "title": "Box Fit, warehouse packing in the browser",
-      "text": "Box Fit is a project I built in stages: warehouse packing in the browser, with JavaScript, three.js and PyTorch. It finds the smallest safe carton for an order, chooses which carton sizes to stock, packs a conveyor with a robot trained by reinforcement learning, and loads a trailer within axle weight limits. Two of its parts are AI models I trained. Try it at rammallela.github.io/box-fit."
-    },
-    {
-      "id": "box-fit-packing",
-      "section": "Projects",
-      "title": "Box Fit: 3D packing, protective packaging and a drop test",
-      "text": "Box Fit packs an order in 3D with an extreme-point heuristic and simulated annealing, under fragile, this-side-up and crush rules; its carton is provably the smallest possible in 81% of generated orders. Each item is cushioned for its fragility, following UPS and FedEx guidance, and a cannon-es physics simulation drops the carton to check what breaks."
-    },
-    {
-      "id": "box-fit-risk-model",
-      "section": "Projects",
-      "title": "Box Fit: an AI model that prices damage risk",
-      "text": "In my Box Fit project I built an AI model: a neural network trained in PyTorch on 46,000 item outcomes from about 20,000 simulated shipments. It predicts how much shock each packed item will take, so the page can price the damage risk of four packaging options in milliseconds. Its probabilities are better calibrated than linear regression and gradient boosting, and choosing packaging with it costs 6.7% less per order than always using full protection."
-    },
-    {
-      "id": "box-fit-robot",
-      "section": "Projects",
-      "title": "Box Fit: robot packing with reinforcement learning",
-      "text": "Box Fit's Robot packing is an AI project in reinforcement learning: a robot packs items arriving one at a time from a conveyor. I trained its policy with PPO in PyTorch on 19,000 simulated conveyors, with a neural network scoring every legal placement. On 500 unseen conveyors it fills cartons to 58.8%, against 56.1% for the best heuristic, and you can play against it."
-    },
-    {
-      "id": "box-fit-trailer",
-      "section": "Projects",
-      "title": "Box Fit: trailer loading within axle weight limits",
-      "text": "Box Fit's Trailer loading plans pallets in a trailer for a multi-stop route: last stop loaded first, safe stacking, balanced sides, and steer, drive and trailer axle weights legal on every leg of the route, because axle loads change as each stop is unloaded. You pick the trailer (53 or 48 ft dry van, or a refrigerated trailer), the tractor, the fuel and the rules: US limits with the federal Bridge Formula, California, Canada, or your own. You can build a load on the page or upload it as CSV."
-    },
-    {
-      "id": "box-fit-lab",
-      "section": "Projects",
-      "title": "Box Fit: choosing which carton sizes to stock",
-      "text": "Box Fit's Carton lab packs 10,000 orders against 30 candidate carton sizes and solves a p-median optimization problem to choose which sizes to stock: eight well-chosen sizes cost the same as fourteen standard ones, and twelve save 4.2%. It can favour cartons within the EU's 50% empty-space limit, and accepts your own orders as CSV."
-    },
-    {
-      "id": "how-i-build",
-      "section": "Projects",
-      "title": "How I build these projects",
-      "text": "I start from a real problem and its real rules, such as carrier packing guidance, federal axle limits or the EU packaging regulation, and research papers on the same problem, and I cite them. Where no public data exists, I generate it with a simulation, train models on it in PyTorch, and export them so they run free in the browser. I check every claim with tests: Box Fit has 100 automated tests that run in GitHub Actions on every push, including checks that the Python and JavaScript versions of each model give the same answers. I use Claude and ChatGPT as coding assistants, and I review and test what they write."
-    },
-    {
-      "id": "corrosion",
-      "section": "Projects",
-      "title": "Corrosion detection with deep learning",
-      "text": "I built an image-based corrosion detection application using the VGG16 and ResNet deep learning models, with a Java user interface for uploading an image and running the model on it."
-    },
-    {
-      "id": "wsn",
-      "section": "Projects",
-      "title": "Data reduction in wireless sensor networks",
-      "text": "On the Beijing wireless sensor network dataset, I implemented adaptive sampling and event-driven heuristics that cut redundant sensor readings and improve energy efficiency."
-    },
-    {
-      "id": "mail-everything-intern",
-      "section": "Experience",
-      "title": "AI and Software Development Intern, Mail Everything",
-      "end": "2026-08",
-      "when": "May to Aug 2026",
-      "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard using C#, ASP.NET MVC and SQL Server stored procedures, and built order cancellation end to end, from four SQL stored procedures to the controller. I also fixed issues such as Entity Framework crashes, data truncation and pagination timeouts on large datasets."
-    },
-    {
-      "id": "mail-everything-swe",
-      "section": "Experience",
-      "title": "Software Engineer (full-time), Mail Everything",
-      "end": "2025-07",
-      "when": "Aug 2024 to Jul 2025",
-      "text": "Before starting my master's, I worked full-time for a year as a software engineer at Mail Everything, from August 2024 to July 2025. I built and maintained client-facing web applications in C#, .NET Framework and SQL Server, built front-end components for client-specific needs, and sped up SQL queries and Entity Framework data access."
-    },
-    {
-      "id": "areteans",
-      "section": "Experience",
-      "title": "Software Development Intern, Areteans",
-      "end": "2023-08",
-      "when": "Jun to Aug 2023",
-      "text": "From June to August 2023 I was a software development intern at Areteans in Hyderabad, India. I designed and implemented PEGA 8.7 business process workflows for insurance applications and streamlined onboarding workflows by reducing process complexity."
-    },
-    {
-      "id": "covalense",
-      "section": "Experience",
-      "title": "Machine Learning Intern, Covalense Global",
-      "end": "2023-08",
-      "when": "Jun to Aug 2023",
-      "text": "From June to August 2023 I was a machine learning intern at Covalense Global in Hyderabad, India. I developed classification and regression models in Python that reached over 85% accuracy on benchmark datasets, trained neural networks, and automated data collection with Selenium."
-    },
-    {
-      "id": "asu",
-      "section": "Education",
-      "title": "Arizona State University",
-      "end": "2027-05",
-      "when": "Graduating May 2027",
-      "text": "I'm studying for a Master of Science in Data Science, Analytics and Engineering, concentrating in Computing and Decision Analytics, at Arizona State University in Tempe. I graduate in May 2027."
-    },
-    {
-      "id": "mahindra",
-      "section": "Education",
-      "title": "Mahindra University",
-      "end": "2024-05",
-      "when": "May 2024",
-      "text": "I earned a Bachelor of Technology in Artificial Intelligence from Mahindra University in Hyderabad, India, in May 2024."
-    },
-    {
-      "id": "skills",
-      "section": "Skills",
-      "title": "Languages and tools",
-      "text": "I write C#, Java, Python, SQL, JavaScript, HTML and CSS. I build with ASP.NET MVC, .NET Framework, Entity Framework and REST APIs, and work with SQL Server, SSMS, Git, GitHub, Visual Studio, VS Code, Postman, Azure and PEGA 8.7."
-    },
-    {
-      "id": "ml-skills",
-      "section": "Skills",
-      "title": "Machine learning",
-      "text": "For machine learning I use PyTorch, scikit-learn and TensorFlow: neural networks, probabilistic regression, gradient boosting, and deep reinforcement learning with PPO. For optimization I've used simulated annealing, p-median facility location and exhaustive search over constraints."
-    },
-    {
-      "id": "street-cause",
-      "section": "Activities",
-      "title": "Coordinator, Street Cause",
-      "end": "2023-04",
-      "when": "Mar 2022 to Apr 2023",
-      "text": "From March 2022 to April 2023 I was a coordinator at Street Cause, a student-run social organization, where I managed volunteers and organized outreach programs."
-    },
-    {
-      "id": "this-site",
-      "section": "About",
-      "title": "How this page works",
-      "text": "The search on this page doesn't call an AI model. When you ask a question it splits your words into terms, scores every passage with BM25, the classic ranking function behind many search engines, and shows the best matches with the matching words highlighted. The same retriever answers questions opened as GitHub issues on my profile."
-    },
-    {
-      "id": "contact",
-      "section": "About",
-      "title": "Getting in touch",
-      "text": "I'm looking for full-time software engineering roles starting in 2027: backend, full-stack or machine learning engineering. To contact me, email venkatarama1942@gmail.com or message me on LinkedIn: linkedin.com/in/srirama-mallela-8b5317240. My resume is on my portfolio site."
-    },
-    {
-      "id": "coursework-data",
-      "section": "Education",
-      "title": "Coursework: databases and data at scale",
-      "when": "Fall 2026",
-      "end": "2026-12",
-      "text": "In my master's coursework at ASU I loaded and queried a large Reddit dataset in PostgreSQL, wrote spatial queries in Spark SQL for Data Processing at Scale, and wrote T-SQL stored procedures, user-defined functions and cursors on SQL Server. For the database course my team designed a database for a tourism activity and experience management system."
-    },
-    {
-      "id": "coursework-ml-opt",
-      "section": "Education",
-      "title": "Coursework: data mining and optimization",
-      "when": "Fall 2026",
-      "end": "2026-12",
-      "text": "In Data Mining at ASU my homework includes Kaggle competitions, such as classifying song lyrics by genre with tree-based models. In my optimization course I build linear and integer programming models in Julia with JuMP and the CPLEX solver, such as facility location."
-    }
-  ]
+ "_note": "Every answer on the site and from the issue bot comes from these passages. Edit them here and both update. 'end' (YYYY-MM) sorts dated results newest first; 'when' is shown next to them.",
+ "passages": [
+  {
+   "id": "about",
+   "section": "About",
+   "title": "Who I am",
+   "text": "I'm Ram (Venkata Srirama Phaninatha Mallela), a software engineer and a master's student in Data Science, Analytics and Engineering at Arizona State University, with a bachelor's degree in artificial intelligence. At Mail Everything I built features for a warehouse management web application in C#, ASP.NET MVC and SQL Server. In my own projects I build machine learning, reinforcement learning and optimization systems, mostly in Python, PyTorch and JavaScript."
+  },
+  {
+   "id": "box-fit",
+   "section": "Projects",
+   "title": "Box Fit, warehouse packing in the browser",
+   "text": "Box Fit is a project I built in stages: warehouse packing in the browser, with JavaScript, three.js and PyTorch. It finds the smallest safe carton for an order, chooses which carton sizes to stock, packs a conveyor with a robot trained by reinforcement learning, and loads a trailer within axle weight limits. Two of its parts are AI models I trained. Try it at rammallela.github.io/box-fit."
+  },
+  {
+   "id": "fulfillment-api",
+   "section": "Projects",
+   "title": "Fulfillment API, a backend that stays correct",
+   "text": "Fulfillment API is an order-fulfillment backend I built in C# and ASP.NET Core on .NET 10. It takes orders, reserves stock, moves each order through picking, packing and shipping, and sends signed webhooks for every change. It is built to stay correct under concurrency, retries and crashes, with 46 xUnit tests and a Docker build in GitHub Actions. Code at github.com/RamMallela/fulfillment-api."
+  },
+  {
+   "id": "fulfillment-guarantees",
+   "section": "Projects",
+   "title": "Fulfillment API: concurrency, idempotency and the outbox",
+   "text": "In Fulfillment API, optimistic concurrency with versioned commits means 50 simultaneous orders for 10 units allocate exactly 10. Idempotency keys make retried requests safe: the retry gets the original order back. A transactional outbox writes each webhook in the same commit as the change, so events survive a crash, and a dispatcher retries delivery with exponential backoff and HMAC-SHA256 signatures. ETags with If-Match stop actions on stale data, and errors are RFC 9457 problem details."
+  },
+  {
+   "id": "fulfillment-control-room",
+   "section": "Projects",
+   "title": "Fulfillment API: the control room in WebAssembly",
+   "text": "The Fulfillment API control room is a live page where the real C# engine runs in your browser, compiled to WebAssembly. Five experiments let you send 50 orders at once, lose a response and retry, crash the process mid-change, take the webhook receiver down, and run an order board. Each has a switch that turns its safeguard off so you can watch what breaks. Try it at rammallela.github.io/fulfillment-api."
+  },
+  {
+   "id": "box-fit-packing",
+   "section": "Projects",
+   "title": "Box Fit: 3D packing, protective packaging and a drop test",
+   "text": "Box Fit packs an order in 3D with an extreme-point heuristic and simulated annealing, under fragile, this-side-up and crush rules; its carton is provably the smallest possible in 81% of generated orders. Each item is cushioned for its fragility, following UPS and FedEx guidance, and a cannon-es physics simulation drops the carton to check what breaks."
+  },
+  {
+   "id": "box-fit-risk-model",
+   "section": "Projects",
+   "title": "Box Fit: an AI model that prices damage risk",
+   "text": "In my Box Fit project I built an AI model: a neural network trained in PyTorch on 46,000 item outcomes from about 20,000 simulated shipments. It predicts how much shock each packed item will take, so the page can price the damage risk of four packaging options in milliseconds. Its probabilities are better calibrated than linear regression and gradient boosting, and choosing packaging with it costs 6.7% less per order than always using full protection."
+  },
+  {
+   "id": "box-fit-robot",
+   "section": "Projects",
+   "title": "Box Fit: robot packing with reinforcement learning",
+   "text": "Box Fit's Robot packing is an AI project in reinforcement learning: a robot packs items arriving one at a time from a conveyor. I trained its policy with PPO in PyTorch on 19,000 simulated conveyors, with a neural network scoring every legal placement. On 500 unseen conveyors it fills cartons to 58.8%, against 56.1% for the best heuristic, and you can play against it."
+  },
+  {
+   "id": "box-fit-trailer",
+   "section": "Projects",
+   "title": "Box Fit: trailer loading within axle weight limits",
+   "text": "Box Fit's Trailer loading plans pallets in a trailer for a multi-stop route: last stop loaded first, safe stacking, balanced sides, and steer, drive and trailer axle weights legal on every leg of the route, because axle loads change as each stop is unloaded. You pick the trailer (53 or 48 ft dry van, or a refrigerated trailer), the tractor, the fuel and the rules: US limits with the federal Bridge Formula, California, Canada, or your own. You can build a load on the page or upload it as CSV."
+  },
+  {
+   "id": "box-fit-lab",
+   "section": "Projects",
+   "title": "Box Fit: choosing which carton sizes to stock",
+   "text": "Box Fit's Carton lab packs 10,000 orders against 30 candidate carton sizes and solves a p-median optimization problem to choose which sizes to stock: eight well-chosen sizes cost the same as fourteen standard ones, and twelve save 4.2%. It can favour cartons within the EU's 50% empty-space limit, and accepts your own orders as CSV."
+  },
+  {
+   "id": "how-i-build",
+   "section": "Projects",
+   "title": "How I build these projects",
+   "text": "I start from a real problem and its real rules, such as carrier packing guidance, federal axle limits or the EU packaging regulation, and research papers on the same problem, and I cite them. Where no public data exists, I generate it with a simulation, train models on it in PyTorch, and export them so they run free in the browser. I check every claim with tests: Box Fit has 100 automated tests that run in GitHub Actions on every push, including checks that the Python and JavaScript versions of each model give the same answers. I use Claude and ChatGPT as coding assistants, and I review and test what they write."
+  },
+  {
+   "id": "corrosion",
+   "section": "Projects",
+   "title": "Corrosion detection with deep learning",
+   "text": "I built an image-based corrosion detection application using the VGG16 and ResNet deep learning models, with a Java user interface for uploading an image and running the model on it."
+  },
+  {
+   "id": "wsn",
+   "section": "Projects",
+   "title": "Data reduction in wireless sensor networks",
+   "text": "On the Beijing wireless sensor network dataset, I implemented adaptive sampling and event-driven heuristics that cut redundant sensor readings and improve energy efficiency."
+  },
+  {
+   "id": "mail-everything-intern",
+   "section": "Experience",
+   "title": "AI and Software Development Intern, Mail Everything",
+   "end": "2026-08",
+   "when": "May to Aug 2026",
+   "text": "From May to August 2026 I was an AI and software development intern at Mail Everything, a warehouse fulfillment company in Illinois. I rebuilt the MEWMS dashboard into a real-time fulfillment KPI dashboard using C#, ASP.NET MVC and SQL Server stored procedures, and built order cancellation end to end, from four SQL stored procedures to the controller. I also fixed issues such as Entity Framework crashes, data truncation and pagination timeouts on large datasets."
+  },
+  {
+   "id": "mail-everything-swe",
+   "section": "Experience",
+   "title": "Software Engineer (full-time), Mail Everything",
+   "end": "2025-07",
+   "when": "Aug 2024 to Jul 2025",
+   "text": "Before starting my master's, I worked full-time for a year as a software engineer at Mail Everything, from August 2024 to July 2025. I built and maintained client-facing web applications in C#, .NET Framework and SQL Server, built front-end components for client-specific needs, and sped up SQL queries and Entity Framework data access."
+  },
+  {
+   "id": "areteans",
+   "section": "Experience",
+   "title": "Software Development Intern, Areteans",
+   "end": "2023-08",
+   "when": "Jun to Aug 2023",
+   "text": "From June to August 2023 I was a software development intern at Areteans in Hyderabad, India. I designed and implemented PEGA 8.7 business process workflows for insurance applications and streamlined onboarding workflows by reducing process complexity."
+  },
+  {
+   "id": "covalense",
+   "section": "Experience",
+   "title": "Machine Learning Intern, Covalense Global",
+   "end": "2023-08",
+   "when": "Jun to Aug 2023",
+   "text": "From June to August 2023 I was a machine learning intern at Covalense Global in Hyderabad, India. I developed classification and regression models in Python that reached over 85% accuracy on benchmark datasets, trained neural networks, and automated data collection with Selenium."
+  },
+  {
+   "id": "asu",
+   "section": "Education",
+   "title": "Arizona State University",
+   "end": "2027-05",
+   "when": "Graduating May 2027",
+   "text": "I'm studying for a Master of Science in Data Science, Analytics and Engineering, concentrating in Computing and Decision Analytics, at Arizona State University in Tempe. I graduate in May 2027."
+  },
+  {
+   "id": "mahindra",
+   "section": "Education",
+   "title": "Mahindra University",
+   "end": "2024-05",
+   "when": "May 2024",
+   "text": "I earned a Bachelor of Technology in Artificial Intelligence from Mahindra University in Hyderabad, India, in May 2024."
+  },
+  {
+   "id": "skills",
+   "section": "Skills",
+   "title": "Languages and tools",
+   "text": "I write C#, Java, Python, SQL, JavaScript, HTML and CSS. I build with ASP.NET Core, ASP.NET MVC, .NET 10 and .NET Framework, Entity Framework and REST APIs, test with xUnit, and work with SQL Server, SSMS, Git, GitHub Actions, Docker, Visual Studio, VS Code, Postman, Azure and PEGA 8.7."
+  },
+  {
+   "id": "ml-skills",
+   "section": "Skills",
+   "title": "Machine learning",
+   "text": "For machine learning I use PyTorch, scikit-learn and TensorFlow: neural networks, probabilistic regression, gradient boosting, and deep reinforcement learning with PPO. For optimization I've used simulated annealing, p-median facility location and exhaustive search over constraints."
+  },
+  {
+   "id": "street-cause",
+   "section": "Activities",
+   "title": "Coordinator, Street Cause",
+   "end": "2023-04",
+   "when": "Mar 2022 to Apr 2023",
+   "text": "From March 2022 to April 2023 I was a coordinator at Street Cause, a student-run social organization, where I managed volunteers and organized outreach programs."
+  },
+  {
+   "id": "this-site",
+   "section": "About",
+   "title": "How this page works",
+   "text": "The search on this page doesn't call an AI model. When you ask a question it splits your words into terms, scores every passage with BM25, the classic ranking function behind many search engines, and shows the best matches with the matching words highlighted. The same retriever answers questions opened as GitHub issues on my profile."
+  },
+  {
+   "id": "contact",
+   "section": "About",
+   "title": "Getting in touch",
+   "text": "I'm looking for full-time software engineering roles starting in 2027: backend, full-stack or machine learning engineering. To contact me, email venkatarama1942@gmail.com or message me on LinkedIn: linkedin.com/in/srirama-mallela-8b5317240. My resume is on my portfolio site."
+  },
+  {
+   "id": "coursework-data",
+   "section": "Education",
+   "title": "Coursework: databases and data at scale",
+   "when": "Fall 2026",
+   "end": "2026-12",
+   "text": "In my master's coursework at ASU I loaded and queried a large Reddit dataset in PostgreSQL, wrote spatial queries in Spark SQL for Data Processing at Scale, and wrote T-SQL stored procedures, user-defined functions and cursors on SQL Server. For the database course my team designed a database for a tourism activity and experience management system."
+  },
+  {
+   "id": "coursework-ml-opt",
+   "section": "Education",
+   "title": "Coursework: data mining and optimization",
+   "when": "Fall 2026",
+   "end": "2026-12",
+   "text": "In Data Mining at ASU my homework includes Kaggle competitions, such as classifying song lyrics by genre with tree-based models. In my optimization course I build linear and integer programming models in Julia with JuMP and the CPLEX solver, such as facility location."
+  }
+ ]
 }

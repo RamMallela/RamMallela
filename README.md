@@ -7,7 +7,7 @@ Software engineer and master's student in Data Science, Analytics and Engineerin
 
 **[Portfolio](https://rammallela.github.io/RamMallela/)** &nbsp;|&nbsp; **[Resume (PDF)](https://rammallela.github.io/RamMallela/resume.pdf)** &nbsp;|&nbsp; **[LinkedIn](https://www.linkedin.com/in/srirama-mallela-8b5317240)** &nbsp;|&nbsp; **[Email](mailto:venkatarama1942@gmail.com)**
 
-## Featured: [Box Fit](https://github.com/RamMallela/box-fit)
+## [Box Fit](https://github.com/RamMallela/box-fit)
 
 Warehouse packing and shipping, from a single carton to a loaded trailer, running free in the browser. Every number below comes from its tests and training reports.
 
@@ -21,6 +21,21 @@ Warehouse packing and shipping, from a single carton to a loaded trailer, runnin
 | **[Trailer loading](https://rammallela.github.io/box-fit/trailer.html)** | Multi-stop pallet plans checked on every axle and every leg, with the federal Bridge Formula; your choice of trailer, tractor and rules | overweight sample loads become legal on every leg |
 
 Python, PyTorch, JavaScript, three.js, cannon-es, GitHub Actions. 100 automated tests run on every push, including checks that the Python and JavaScript versions of each model agree.
+
+## [Fulfillment API](https://github.com/RamMallela/fulfillment-api)
+
+An order-fulfillment backend in C# and ASP.NET Core on .NET 10, built to stay correct when things go wrong. **[Open the control room](https://rammallela.github.io/fulfillment-api/)** to run the engine in your browser (compiled to WebAssembly) and try to break it.
+
+<a href="https://rammallela.github.io/fulfillment-api/"><img src="docs/fulfillment-control-room.jpg" alt="The control room: 50 simultaneous orders for 10 lamps, exactly 10 allocated and 40 backordered" width="560"></a>
+
+| Guarantee | How |
+|---|---|
+| No overselling: 50 orders at once for 10 units, exactly 10 allocated | Optimistic concurrency with versioned, atomic commits |
+| Retries can't create duplicates | Idempotency keys stored in the same commit as the order |
+| No lost webhooks, even across a crash | Transactional outbox, exponential backoff with jitter, HMAC-SHA256 signatures |
+| No acting on stale data, clear refusals | ETag / If-Match (412), RFC 9457 problem details |
+
+C#, ASP.NET Core minimal APIs, xUnit, Docker, GitHub Actions. 46 tests, including end-to-end tests over real HTTP, run on every push.
 
 ## Experience
 
@@ -36,11 +51,11 @@ At Mail Everything, a warehouse fulfillment company, I rebuilt the warehouse man
 ## Skills
 
 **Languages:** C#, Python, SQL (T-SQL), JavaScript, Java, HTML, CSS<br>
-**Backend and web:** ASP.NET MVC, .NET Framework, Entity Framework, REST APIs, three.js<br>
+**Backend and web:** ASP.NET Core, ASP.NET MVC, .NET 10, .NET Framework, Entity Framework, REST APIs, WebAssembly, three.js<br>
 **Data:** SQL Server, PostgreSQL, Spark SQL<br>
 **Machine learning:** PyTorch, scikit-learn, TensorFlow; neural networks, CNNs, gradient boosting, reinforcement learning (PPO)<br>
 **Optimization:** integer programming (JuMP, CPLEX), simulated annealing, p-median, 3D bin packing<br>
-**Tools:** Git, GitHub Actions, Azure, Visual Studio, SSMS, Postman
+**Tools:** Git, GitHub Actions, Docker, xUnit, Azure, Visual Studio, SSMS, Postman
 
 ## Ask my profile a question
 

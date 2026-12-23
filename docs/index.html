@@ -39,6 +39,7 @@ p{margin:0 0 14px}
 .me{font-weight:700;font-variation-settings:"wdth" 112;text-decoration:none;font-size:17px}
 .top nav{display:flex;gap:22px;font-size:15px;color:var(--ink-2)}
 .top nav a{text-decoration:none}
+.top nav a.mob{display:none}
 .top nav a:hover{color:var(--ink)}
 
 /* Hero */
@@ -94,6 +95,10 @@ section.block{padding:72px 0;border-top:1px solid var(--rule)}
 .result{font-size:15px;color:var(--ink)}
 .result strong{font-weight:650;font-variant-numeric:tabular-nums}
 
+.shot{display:block;border-radius:12px;overflow:hidden;border:1px solid var(--rule);margin-bottom:8px;aspect-ratio:16/10}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.module.plain{grid-template-columns:minmax(0,1fr)}
+
 /* Experience */
 .jobs{list-style:none;margin:0;padding:0}
 .job{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:48px;padding:26px 0;border-top:1px solid var(--rule)}
@@ -143,6 +148,7 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
   .hero{padding-top:28px}
   .grid2{grid-template-columns:1fr}
   .top nav a.opt{display:none}
+  .top nav a.mob{display:inline}
 }
 @media (max-width:560px){
   .wrap{padding:0 18px}
@@ -163,7 +169,9 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
   <div class="wrap">
     <a class="me" href="#">Ram Mallela</a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a>
+      <a class="opt" href="#work">Box Fit</a>
+      <a class="opt" href="#api">Fulfillment API</a>
+      <a class="mob" href="#work">Projects</a>
       <a href="#experience">Experience</a>
       <a class="opt" href="#skills">Skills</a>
       <a href="resume.pdf">Resume</a>
@@ -253,6 +261,39 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
             </div>
           </li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="api" aria-labelledby="api-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="api-h">Fulfillment API</h2>
+        <p>An order-fulfillment backend in C# and ASP.NET Core on .NET 10, built to stay correct when things go wrong, with a live control room where you can try to break it.</p>
+      </div>
+      <div class="case">
+        <div class="case-story">
+          <h3>The problem</h3>
+          <p>Backends rarely fail on the happy path. They fail when 50 customers buy the last 10 units at once, when a client retries a request that already succeeded, or when the process dies between saving an order and telling anyone about it.</p>
+          <h3>How I built it</h3>
+          <p>Optimistic concurrency with versioned commits, idempotency keys, a transactional outbox with retries and signed webhooks, ETags, RFC 9457 problem details, rate limiting and health checks. The control room runs the same C# engine in your browser, compiled to WebAssembly, with a switch to turn each safeguard off and watch what breaks.</p>
+          <p>46 xUnit tests, including end-to-end tests over real HTTP, and a Docker build run on every push.</p>
+          <ul class="stack" aria-label="Built with">
+            <li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>xUnit</li><li>Docker</li><li>WebAssembly</li><li>GitHub Actions</li>
+          </ul>
+          <div class="case-links">
+            <a href="https://rammallela.github.io/fulfillment-api/">Open the control room</a>
+            <a href="https://github.com/RamMallela/fulfillment-api">Read the code</a>
+          </div>
+        </div>
+        <div>
+          <a class="shot" href="https://rammallela.github.io/fulfillment-api/" tabindex="-1" aria-hidden="true"><img loading="lazy" src="fulfillment-control-room.jpg" alt=""></a>
+          <ul class="modules">
+            <li class="module plain"><div><h3>No overselling</h3><p>50 simultaneous orders for 10 lamps: exactly 10 allocated, 40 backordered. Commits that lose a race re-read the stock and decide again.</p></div></li>
+            <li class="module plain"><div><h3>Retries can't duplicate</h3><p>A retried request with the same Idempotency-Key gets the original order back, even 20 identical retries at once.</p></div></li>
+            <li class="module plain"><div><h3>No lost events</h3><p>Webhooks are written in the same commit as the change and survive a crash; delivery retries with exponential backoff and an HMAC signature.</p></div></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -349,11 +390,11 @@ footer{color:var(--muted);font-size:14px;padding:28px 0 48px;border-top:1px soli
       </div>
       <div class="grid2">
         <div class="item"><h3>Languages</h3><p>C#, Python, SQL (T-SQL), JavaScript, Java, HTML, CSS</p></div>
-        <div class="item"><h3>Backend and web</h3><p>ASP.NET MVC, .NET Framework, Entity Framework, REST APIs, three.js, Web Workers</p></div>
+        <div class="item"><h3>Backend and web</h3><p>ASP.NET Core, ASP.NET MVC, .NET 10 and .NET Framework, Entity Framework, REST APIs, WebAssembly, three.js, Web Workers</p></div>
         <div class="item"><h3>Data</h3><p>SQL Server, PostgreSQL, Spark SQL, stored procedures, query optimization</p></div>
         <div class="item"><h3>Machine learning</h3><p>PyTorch, scikit-learn, TensorFlow; neural networks, CNNs, gradient boosting, reinforcement learning (PPO)</p></div>
         <div class="item"><h3>Optimization and simulation</h3><p>Integer programming (JuMP, CPLEX), simulated annealing, p-median, 3D bin packing, rigid-body physics</p></div>
-        <div class="item"><h3>Tools</h3><p>Git, GitHub Actions, Azure, Visual Studio, VS Code, SSMS, Postman, PEGA 8.7, Claude and ChatGPT</p></div>
+        <div class="item"><h3>Tools</h3><p>Git, GitHub Actions, Docker, xUnit, Azure, Visual Studio, VS Code, SSMS, Postman, PEGA 8.7, Claude and ChatGPT</p></div>
       </div>
     </div>
   </section>
