@@ -17,7 +17,7 @@
    "id": "fulfillment-api",
    "section": "Projects",
    "title": "Fulfillment API, a backend that stays correct",
-   "text": "Fulfillment API is an order-fulfillment backend I built in C#, ASP.NET Core on .NET 10 and PostgreSQL. It takes orders, reserves stock, moves each order through picking, packing and shipping, and sends signed webhooks for every change. It is built to stay correct under concurrency, retries and crashes, with 65 xUnit tests, a load test and a Docker Compose check in GitHub Actions. Code at github.com/RamMallela/fulfillment-api."
+   "text": "Fulfillment API is an order-fulfillment service I built in C#, ASP.NET Core on .NET 10 and PostgreSQL, which a 3PL warehouse can run for many brands at once. It takes orders, reserves stock, moves each order through picking, packing and shipping, records carrier and tracking, and sends signed webhooks for every change. It is built to stay correct under concurrency, retries and crashes, with 87 xUnit tests, a load test and a Docker Compose check in GitHub Actions. Code at github.com/RamMallela/fulfillment-api."
   },
   {
    "id": "fulfillment-guarantees",
@@ -36,6 +36,12 @@
    "section": "Projects",
    "title": "Fulfillment API: PostgreSQL and load testing",
    "text": "Fulfillment API stores orders in PostgreSQL through Npgsql and plain SQL. Each change is one transaction with version checks, a CHECK constraint refuses to reserve more stock than is on hand, and dispatchers claim webhook deliveries with FOR UPDATE SKIP LOCKED so several API instances can share one database. A load test in CI measured about 500 orders a second, and 200 simultaneous orders for 50 lamps allocated exactly 50. It also found that retries piled up under contention, which I fixed with jittered exponential backoff."
+  },
+  {
+   "id": "fulfillment-tenants",
+   "section": "Projects",
+   "title": "Fulfillment API: multi-tenant and ready to deploy",
+   "text": "Fulfillment API is multi-tenant: each brand a warehouse serves is a tenant with its own PostgreSQL schema and its own API keys, which are stored only as SHA-256 hashes and can be revoked one at a time. An admin API onboards tenants. Every stock change is written to an append-only history in the same transaction, and shipments record carrier, tracking number and packages. It ships as a Docker image with versioned database migrations, a getting-started guide, a configuration reference, a security policy and an API reference."
   },
   {
    "id": "box-fit-packing",

@@ -24,7 +24,7 @@ Python, PyTorch, JavaScript, three.js, cannon-es, GitHub Actions. 100 automated 
 
 ## [Fulfillment API](https://github.com/RamMallela/fulfillment-api)
 
-An order-fulfillment backend in C#, ASP.NET Core (.NET 10) and PostgreSQL, built to stay correct when things go wrong. **[Open the control room](https://rammallela.github.io/fulfillment-api/)** to run the engine in your browser (compiled to WebAssembly) and try to break it.
+An order-fulfillment service in C#, ASP.NET Core (.NET 10) and PostgreSQL that a 3PL can run for many brands at once, built to stay correct when things go wrong. **[Open the control room](https://rammallela.github.io/fulfillment-api/)** to run the engine in your browser (compiled to WebAssembly) and try to break it, or follow the **[getting-started guide](https://github.com/RamMallela/fulfillment-api/blob/main/docs/getting-started.md)** to run it with Docker.
 
 <a href="https://rammallela.github.io/fulfillment-api/"><img src="docs/fulfillment-control-room.jpg" alt="The control room: 50 simultaneous orders for 10 lamps, exactly 10 allocated and 40 backordered" width="560"></a>
 
@@ -34,9 +34,11 @@ An order-fulfillment backend in C#, ASP.NET Core (.NET 10) and PostgreSQL, built
 | Retries can't create duplicates | Idempotency keys stored in the same commit as the order |
 | No lost webhooks, even across a crash | Transactional outbox, exponential backoff with jitter, HMAC-SHA256 signatures |
 | No acting on stale data, clear refusals | ETag / If-Match (412), RFC 9457 problem details |
+| Each brand's data kept apart, with its own keys | One PostgreSQL schema per tenant, API keys stored as SHA-256 hashes, revocable individually |
+| Every unit accounted for | Shipments with carrier and tracking, and an append-only stock history written in the same transaction as each change |
 | Holds up on PostgreSQL under load: ~500 orders/s, 200 buyers for 50 lamps get exactly 50 | Version-checked transactions in plain SQL, a CHECK constraint, `FOR UPDATE SKIP LOCKED` for the outbox, jittered retry backoff |
 
-C#, ASP.NET Core minimal APIs, PostgreSQL (Npgsql), xUnit, Docker Compose, GitHub Actions. 65 tests run on every push, the database ones against a real PostgreSQL, plus a load test.
+C#, ASP.NET Core minimal APIs, PostgreSQL (Npgsql), xUnit, Docker, GitHub Actions. 87 tests run on every push, the database ones against a real PostgreSQL, plus a load test, and the image is published to GitHub's container registry.
 
 ## Experience
 
